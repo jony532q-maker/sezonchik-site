@@ -7,6 +7,7 @@
   const $=(q,root=document)=>root.querySelector(q);
   const $$=(q,root=document)=>[...root.querySelectorAll(q)];
   const orderPreview = new URLSearchParams(location.search).get('orders_test') === '1';
+  if (!orderPreview) orderSource();
   const goal=(name,params)=>{if(orderPreview)return;try{if(window.ym)window.ym(110645856,'reachGoal',name,params||{});}catch(_){}};
   function regionalDeliveryOffer(city) {
     const cityKey = (city || '').toLocaleLowerCase('ru-RU').replace(/[^а-яё]/g, '');
@@ -216,6 +217,23 @@
     captchaLoading.catch(() => {});
   }
   let pendingOrder = null;
+  function orderSource() {
+    const params = new URLSearchParams(location.search);
+    const parts = [];
+    for (const key of ['utm_source','utm_medium','utm_campaign']) {
+      const val = params.get(key);
+      if (val && /^[a-zA-Zа-яА-ЯёЁ0-9_.-]{1,60}$/.test(val)) parts.push(key + '=' + val);
+    }
+    if (params.has('yclid')) parts.push('Яндекс Директ');
+    const partner = window.SEZONCHIK_REFERRAL?.code;
+    if (/^0[1-4]$/.test(partner || '')) parts.push('Партнёр ' + partner);
+    try {
+      if (parts.length) sessionStorage.setItem('sc.orderSource', parts.join(' · ').slice(0, 280));
+      else return sessionStorage.getItem('sc.orderSource') || 'сайт';
+    } catch (_) {}
+    return parts.join(' · ').slice(0, 280) || 'сайт';
+  }
+
   let sendingOrder = false;
 
   function enableWebsiteOrders(endpoint, privacy) {
@@ -224,26 +242,68 @@
     if (api.protocol !== 'https:' || policy.protocol !== 'https:') return;
     ordersEndpoint = api.href;
     $('[data-v9-order-privacy]', bookForm).href = policy.href;
-    bookForm.classList.add('ym-hide-content');
-    const previewNote = document.createElement('p');
-    previewNote.textContent = 'ТЕСТОВЫЙ РЕЖИМ — реальный заказ не создаётся. На MAX уйдут только демонстрационные контактные данные.';
-    previewNote.style.cssText = 'padding:10px;border:1px solid #D6B26E;border-radius:8px;color:inherit';
-    bookingSubmit.before(previewNote);
+    bookForm.classList.add('ym-hide-content', 'ym-disable-keys');
+    bookForm.classList.add('sc-order-simple');
+    if (orderPreview) {
+      const previewNote = document.createElement('p');
+      previewNote.textContent = 'Тестовый режим: контакты заменяются демонстрационными.';
+      previewNote.style.cssText = 'padding:8px;border:1px solid #D6B26E;border-radius:8px;font-size:12px';
+      bookingSubmit.before(previewNote);
+    }
     ['phone','name','address','date','delivery_city'].forEach(name => bookForm.elements.namedItem(name)?.classList.add('ym-disable-keys'));
-    if (!bookForm.querySelector('[data-sc-order-consent]')) {
-      const label = document.createElement('label');
-      label.className = 'sc-order-consent-v14';
-      const check = document.createElement('input'); check.type = 'checkbox'; check.required = true;
+    let check = bookForm.querySelector('[data-sc-order-consent]');
+    let label = check?.closest('label');
+    if (!label) {
+      label = document.createElement('label'); label.className = 'sc-order-consent-v14';
+      check = document.createElement('input'); check.type = 'checkbox'; check.required = true;
       check.setAttribute('data-sc-order-consent',''); check.name = 'personal_consent';
-      const a = document.createElement('a'); a.href = '/consent.html'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'согласие на обработку персональных данных';
-      label.append(check, ' Подтверждаю отправку тестовой заявки с демонстрационными данными.');
       bookingSubmit.before(label);
+    }
+    const legal = document.createElement('span');
+    const consent = document.createElement('a'); consent.href = '/consent.html'; consent.target = '_blank'; consent.rel = 'noopener'; consent.textContent = 'согласие на обработку данных';
+    const policyLink = document.createElement('a'); policyLink.href = policy.href; policyLink.target = '_blank'; policyLink.rel = 'noopener'; policyLink.textContent = 'политикой';
+    legal.append('Даю ', consent, ' и ознакомлен(а) с ', policyLink, '.');
+    label.replaceChildren(check, legal); check.required = true; check.checked = false; check.defaultChecked = false;
+    const phoneLabel = bookForm.querySelector('[data-v9-order-phone]');
+    const phoneInput = bookForm.elements.phone;
+    phoneInput.placeholder = '+7 (___) ___-__-__';
+    phoneInput.inputMode = 'tel';
+    phoneLabel.firstChild.textContent = 'Телефон для связи';
+    fulfillment.closest('label').after(phoneLabel);
+    const style = document.createElement('style');
+    style.textContent = `
+      #v9-book-form.sc-order-simple {gap:10px!important;}
+      #v9-book-form.sc-order-simple > * {margin-block:0!important;}
+      #v9-book-form.sc-order-simple [hidden] {display:none!important;}
+      #v9-book-form.sc-order-simple .sc-book-model,
+      #v9-book-form.sc-order-simple #v9-book-price,
+      #v9-book-form.sc-order-simple [data-v9-order-notice],
+      #v9-book-form.sc-order-simple .sc-book-action > a {display:none!important;}
+      #v9-book-form.sc-order-simple .sc-order-consent-v14 {padding:8px!important;margin:4px 0!important;font-size:12px!important;line-height:1.45!important;}
+      #v9-book-form.sc-order-simple .sc-book-details {padding:0!important;}
+      #v9-book-form.sc-order-simple .sc-book-summary {font-weight:700;}
+      #v9-book-form.sc-order-simple .sc-book-action {position:static!important;padding:0!important;}
+      #v9-book-form.sc-order-simple [data-v9-order-status]:not([hidden]) {display:block!important;}
+    `;
+    document.head.append(style);
+    bookingHeight.closest('label').hidden = true;
+    const paymentField = bookForm.querySelector('.v9-payment-options');
+    if (paymentField && bookingDetails) bookingDetails.append(paymentField);
+    if (bookingDetails) {
+      const summary = bookingDetails.querySelector('summary');
+      if (summary) summary.textContent = 'Имя, дата и способ оплаты (необязательно)';
+    }
+    if (fullPaymentNote) fullPaymentNote.textContent = 'Без предоплаты. Свяжемся с вами и подтвердим наличие.';
+    if (optionalAddressNote) optionalAddressNote.textContent = 'Можно уточнить по телефону';
+    if (address) address.placeholder = 'Улица, дом, квартира';
+    for (const option of fulfillment.options) {
+      if (option.value === 'pickup') option.textContent = 'Забронировать / самовывоз';
+      if (option.value === 'delivery') option.textContent = 'Доставка по Хабаровску';
     }
     syncBookingPayment();
   }
 
   async function prepareWebsiteOrders() {
-    if (!orderPreview) return;
     const abort = new AbortController();
     const timeout = setTimeout(() => abort.abort(), 5000);
     try {
@@ -292,7 +352,7 @@
       phone,
       address: data.get('address') || '',
       website: data.get('website') || '',
-      ref: window.SEZONCHIK_REFERRAL?.code || ''
+      ref: orderPreview ? 'TEST' : orderSource()
     };
     const signature = JSON.stringify(order);
     if (pendingOrder?.signature !== signature) {
@@ -308,15 +368,16 @@
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         credentials: 'omit',
-        body: JSON.stringify({...order, name: 'ТЕСТ - не заказ', phone: '+70000000000', address: ['delivery','express'].includes(order.method) ? 'Тестовый адрес' : '', city: order.method === 'regional' ? 'Тестовый город' : '', ref: 'TEST', id: pendingOrder.id, captcha: captchaToken}),
+        body: JSON.stringify({...order, ...(orderPreview ? {name: 'ТЕСТ - не заказ', phone: '+70000000000', address: ['delivery','express'].includes(order.method) ? 'Тестовый адрес' : '', city: order.method === 'regional' ? 'Тестовый город' : '', ref: 'TEST'} : {}), id: pendingOrder.id, captcha: captchaToken}),
         signal: abort.signal
       });
       if (!response.ok) throw new Error('Order submission failed');
       const result = await response.json();
-      if (!/^[0-9A-F]{8}$/.test(result.order_number || '')) throw new Error('Invalid order number');
+      if (result.notified !== true || !/^[0-9A-F]{8}$/.test(result.order_number || '')) throw new Error('Invalid order number');
       if (!pendingOrder.accepted) {goal('v9_booking_request'); goal(order.method === 'pickup' ? 'site_booking_sent' : 'site_delivery_sent');}
       pendingOrder.accepted = true;
-      setBookingStatus('Тестовая заявка № ' + result.order_number + ' отправлена в MAX. Реальный заказ не создан.');
+      setBookingStatus(orderPreview ? 'Тестовая заявка № ' + result.order_number + ' отправлена в MAX. Реальный заказ не создан.' : 'Заявка № ' + result.order_number + ' отправлена! Свяжемся с вами для подтверждения.');
+      bookingSubmit.textContent = 'Заявка отправлена ✓';
     } catch (_) {
       bookingSubmit.disabled = false;
       setBookingStatus('Пока не удалось подтвердить отправку. Проверьте данные и попробуйте ещё раз.');
@@ -348,11 +409,11 @@
       bookForm.elements.phone.required = websiteOrder;
       bookForm.elements.name.required = false;
       bookForm.elements.date.required = false;
-      if (bookingDetails && websiteOrder) bookingDetails.open = true;
+      if (bookingDetails && websiteOrder && splitSelected) bookingDetails.open = true;
       bookingNotice.hidden = !websiteOrder;
       if (captchaBox) captchaBox.hidden = !websiteOrder;
-      bookingSubmit.textContent = websiteOrder ? 'Отправить заявку' : 'Продолжить в мессенджере ↗';
-      if (!sendingOrder) setBookingStatus('');
+      bookingSubmit.textContent = pendingOrder?.accepted ? 'Заявка отправлена ✓' : websiteOrder ? (fulfillment?.value === 'pickup' ? 'Забронировать ёлку' : 'Заказать доставку') : 'Продолжить в мессенджере ↗';
+      if (!sendingOrder && !pendingOrder?.accepted) setBookingStatus('');
     }
     syncBookingFulfillment();
   }
@@ -438,7 +499,12 @@
     if (deliveryCity) deliveryCity.value = (regionalCity ?? '').trim().slice(0, deliveryCity.maxLength);
     if (payment) payment.value = paymentType;
     if (address) address.value = orderPreview && ordersEndpoint ? 'Тестовый адрес' : '';
-    if (orderPreview && ordersEndpoint) {bookForm.elements.phone.value = '+70000000000';bookForm.elements.name.value = 'ТЕСТ';}
+    if (ordersEndpoint) {
+      bookForm.elements.phone.value = orderPreview ? '+70000000000' : '';
+      bookForm.elements.name.value = orderPreview ? 'ТЕСТ' : '';
+      const consent = bookForm.querySelector('[data-sc-order-consent]');
+      if (consent) consent.checked = false;
+    }
     syncBookingPayment();
     showDialog(bookDialog);
     goal('v9_booking_open');
