@@ -1,0 +1,31 @@
+/* December cards: preserve the existing select as the order/price source. */
+#tree-catalog .tree-grid .tree-product {background:#0c2a20!important;color:#f5f0e6!important;border:1px solid rgba(214,178,110,.48)!important;border-radius:20px!important;overflow:hidden;}
+#tree-catalog .tree-product .tree-info {padding:14px!important;display:flex;flex-direction:column;gap:8px;min-width:0;}
+#tree-catalog .tree-product .tree-info h2 {margin:0!important;line-height:1.15;}
+#tree-catalog .tree-product .tree-info h2 a {color:#f0d59b!important;}
+#tree-catalog .tree-product .tree-info>small {font-size:11px;opacity:.72;}
+#tree-catalog .tree-product .tree-info>p {font-size:13px;margin:0!important;line-height:1.45;}
+#tree-catalog .tree-product .shop-variant-spec {font-size:12px;line-height:1.4;}
+#tree-catalog .sc-card-size-select[hidden], #tree-catalog .sc-card-size-buttons button[hidden], #tree-catalog .tree-product[hidden], #sc-favorites-filter[hidden] {display:none!important;}
+#tree-catalog .tree-product .sc-card-size-picker {display:grid;gap:6px;}
+#tree-catalog .sc-card-size-title {font-size:12px;color:#e3ddcd;}
+#tree-catalog .sc-card-size-buttons {display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:5px;}
+#tree-catalog .sc-card-size-buttons button {width:100%;min-width:0;min-height:44px;background:#163e32;color:#f7f1e7;border:1px solid #335347;border-radius:10px;font-family:inherit;font-size:14px;line-height:1.1;font-weight:600;cursor:pointer;padding:7px 2px;}
+#tree-catalog .sc-card-size-buttons button[aria-pressed=true] {background:#d6b26e;color:#09241b;border-color:#d6b26e;}
+#tree-catalog .sc-card-size-buttons button:disabled {opacity:.45;cursor:not-allowed;}
+#tree-catalog .sc-size-sold {text-decoration:line-through;}
+#tree-catalog .tree-product .tree-price {margin:0!important;color:#f0d59b!important;font-size:clamp(25px,3vw,34px)!important;line-height:1.15;}
+#tree-catalog .tree-product .tree-price-current {color:inherit!important;font-size:inherit!important;}
+#tree-catalog .tree-product .premium-product-price-hint {font-size:11px!important;line-height:1.2;opacity:.85;}
+#tree-catalog .sc-card-benefits {display:grid;gap:5px;color:#f5f0e6;font-size:13px;line-height:1.4;}
+#tree-catalog .tree-product .v102-main-actions {display:grid!important;grid-template-columns:1fr!important;gap:7px;margin:3px 0!important;}
+#tree-catalog .v102-main-actions button {width:100%!important;min-height:46px!important;white-space:normal!important;text-align:center;padding:9px 5px!important;font-size:14px!important;line-height:1.25!important;border-radius:10px!important;}
+#tree-catalog .v102-main-actions .v102-primary-book {background:#d6b26e!important;color:#09241b!important;border:1px solid #d6b26e!important;font-weight:800!important;}
+#tree-catalog .v102-main-actions .sc-card-reserve {background:transparent!important;color:#f0d59b!important;border:1px solid #d6b26e!important;}
+#tree-catalog .sc-card-tools {display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+#tree-catalog .sc-card-tools button {background:transparent!important;color:#f5f0e6!important;border:1px solid transparent!important;padding:5px 2px!important;min-height:44px!important;font-size:12px!important;font-family:inherit;line-height:1.2;white-space:normal!important;cursor:pointer;}
+#tree-catalog .sc-card-tools button[aria-pressed=true] {color:#f0d59b!important;border-color:#8f7446!important;border-radius:8px;}
+#tree-catalog #sc-favorites-filter {margin:10px 0;min-height:44px;padding:8px 18px;font:600 14px/1.2 Manrope,sans-serif;background:#0c2a20;color:#f0d59b;border:1px solid #d6b26e;border-radius:999px;cursor:pointer;}
+#tree-catalog #sc-favorites-filter[aria-pressed=true] {background:#d6b26e;color:#0c2a20;}
+#tree-catalog button:focus-visible {outline:2px solid #f0d59b;outline-offset:2px;}
+@media(max-width:480px) {#tree-catalog .tree-grid {grid-template-columns:minmax(0,1fr)!important;gap:14px!important;} #tree-catalog .tree-product .tree-info {padding:15px!important;} #tree-catalog .tree-product .tree-info h2 {font-size:26px!important;} #tree-catalog .sc-card-benefits {font-size:14px;} #tree-catalog .sc-card-size-buttons button {font-size:16px;} #tree-catalog .v102-main-actions button {font-size:16px!important;} #tree-catalog .sc-card-tools button {font-size:14px!important;} }

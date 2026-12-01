@@ -93,18 +93,15 @@
       if(!deliveryForm.reportValidity())return;
       const data=new FormData(deliveryForm);
       const city = String(data.get('city') || '').trim();
-      const offer = regionalDeliveryOffer(city);
-      const request = offer
-        ? offer + ' Подтвердите срок и место получения.'
-        : 'Подскажите ориентировочную стоимость и сроки.';
-      const msg = [
-        'Здравствуйте! Хочу заказать доставку ёлки из Хабаровска.',
-        'Город: ' + city,
-        'Модель: ' + (data.get('model') || 'Помогите выбрать'),
-        'Высота: ' + (data.get('height') ? data.get('height') + ' см' : 'Нужно уточнить'),
-        request
-      ].join('\n');
-      goal('v9_delivery_request');showContact(msg);
+      const url = new URL('/trees.html', location.origin);
+      if (city) url.searchParams.set('delivery_city', city);
+      const model = String(data.get('model') || '').trim();
+      const height = String(data.get('height') || '');
+      if (model) url.searchParams.set('model_search', model);
+      if (height) url.searchParams.set('height', height);
+      for (const [k,v] of new URLSearchParams(location.search)) if (k.startsWith('utm_') || k === 'yclid' || k === 'ref' || k === 'orders_test') url.searchParams.set(k,v);
+      url.hash = 'tree-catalog';
+      location.assign(url.href);
     });
   }
   // Catalogue interactions (both main and imported VK catalogue)
@@ -120,18 +117,6 @@
     const img=card.querySelector('img')?.getAttribute('src')||'';
     return {id:card.id,name,code,height,price,desc,img,diameter:opt?.dataset.diameter,vk:card.classList.contains('tree-product-vk')};
   };
-  // Labels and price changes - no promotional price without history
-  function syncLabel(card){
-    const select=$('select',card),op=select?.options[select.selectedIndex];
-    let badge=$('.v9-sale-indicator',card);
-    if (!(Number(op?.value) > 0)) {
-      badge?.remove();
-      return;
-    }
-    if(!badge){badge=document.createElement('span');badge.className='v9-sale-indicator';badge.style.cssText='display:block;color:#e7c68b;font-size:12px;margin-top:6px';$('.tree-price',card)?.insertAdjacentElement('afterend',badge);}
-    badge.textContent=card.classList.contains('tree-product-vk')?'Цена из каталога ВК · уточняется':'Предсезонная цена';
-  }
-  cards.forEach(card=>{syncLabel(card);$('select',card)?.addEventListener('change',()=>syncLabel(card));});
   // Compare max 3, selectable choice height retained for comparison
   const compared=new Set(),tray=$('#v9-compare-tray'),dialog=$('#v9-compare-dialog');
   function renderTray(){if(tray)tray.hidden=compared.size===0;const t=$('#v9-compare-count');if(t)t.textContent=compared.size+' из 3 ёлок';}
@@ -293,12 +278,12 @@
       const summary = bookingDetails.querySelector('summary');
       if (summary) summary.textContent = 'Имя, дата и способ оплаты (необязательно)';
     }
-    if (fullPaymentNote) fullPaymentNote.textContent = 'Без предоплаты. Свяжемся с вами и подтвердим наличие.';
+    if (fullPaymentNote) fullPaymentNote.textContent = 'Оставьте телефон. Мы проверим выбранную высоту и свяжемся с вами. Предоплата не нужна.';
     if (optionalAddressNote) optionalAddressNote.textContent = 'Можно уточнить по телефону';
     if (address) address.placeholder = 'Улица, дом, квартира';
     for (const option of fulfillment.options) {
       if (option.value === 'pickup') option.textContent = 'Забронировать / самовывоз';
-      if (option.value === 'delivery') option.textContent = 'Доставка по Хабаровску';
+      if (option.value === 'delivery') option.textContent = 'Бесплатная доставка по Хабаровску';
     }
     syncBookingPayment();
   }
@@ -320,8 +305,14 @@
     ? prepareWebsiteOrders().catch(() => {})
     : null;
 
-  function setBookingStatus(message) {
+  function setBookingStatus(message, offerCall = false) {
     bookingStatus.textContent = message;
+    if (offerCall) {
+      const call = document.createElement('a');
+      call.href = 'tel:+' + phone;
+      call.textContent = 'Позвонить в магазин';
+      bookingStatus.append(' ', call);
+    }
     bookingStatus.hidden = !message;
   }
 
@@ -336,7 +327,11 @@
     if (!bookForm.querySelector('[data-sc-order-consent]')?.checked) {
       setBookingStatus('Подтвердите отдельное согласие на обработку данных.'); return;
     }
-    if (!captchaToken) {setBookingStatus(captchaWidget === undefined ? 'Проверка безопасности не загрузилась. Обновите страницу или свяжитесь с магазином.' : 'Подтвердите, что вы не робот.'); return;}
+    if (!captchaToken) {
+      const unavailable = captchaWidget === undefined;
+      setBookingStatus(unavailable ? 'Проверка безопасности пока не загрузилась.' : 'Подтвердите, что вы не робот.', unavailable);
+      return;
+    }
     if (pendingOrder?.accepted) {setBookingStatus('Заявка уже отправлена.'); return;}
     const order = {
       consent: true,
@@ -380,7 +375,7 @@
       bookingSubmit.textContent = 'Заявка отправлена ✓';
     } catch (_) {
       bookingSubmit.disabled = false;
-      setBookingStatus('Пока не удалось подтвердить отправку. Проверьте данные и попробуйте ещё раз.');
+      setBookingStatus('Пока не удалось подтвердить отправку. Попробуйте ещё раз или позвоните нам.', true);
     } finally {
       clearTimeout(timeout);
       resetCaptcha();
@@ -412,7 +407,7 @@
       if (bookingDetails && websiteOrder && splitSelected) bookingDetails.open = true;
       bookingNotice.hidden = !websiteOrder;
       if (captchaBox) captchaBox.hidden = !websiteOrder;
-      bookingSubmit.textContent = pendingOrder?.accepted ? 'Заявка отправлена ✓' : websiteOrder ? (fulfillment?.value === 'pickup' ? 'Забронировать ёлку' : 'Заказать доставку') : 'Продолжить в мессенджере ↗';
+      bookingSubmit.textContent = pendingOrder?.accepted ? 'Заявка отправлена ✓' : websiteOrder ? (fulfillment?.value === 'pickup' ? 'Отправить запрос на самовывоз' : 'Отправить запрос на доставку') : 'Продолжить в мессенджере ↗';
       if (!sendingOrder && !pendingOrder?.accepted) setBookingStatus('');
     }
     syncBookingFulfillment();
@@ -495,7 +490,7 @@
     const today=new Date(); const yyyy=today.getFullYear();const mm=String(today.getMonth()+1).padStart(2,'0');const dd=String(today.getDate()).padStart(2,'0');
     bookForm.elements.date.min=yyyy+'-'+mm+'-'+dd;
     bookForm.elements.date.value='';
-    if (fulfillment) fulfillment.value = regionalCity !== null && deliveryCity && method !== 'express' ? 'regional' : method;
+    if (fulfillment) fulfillment.value = regionalCity && deliveryCity && method === 'delivery' ? (/^хабаровск$/i.test(regionalCity.trim()) ? 'delivery' : 'regional') : method;
     if (deliveryCity) deliveryCity.value = (regionalCity ?? '').trim().slice(0, deliveryCity.maxLength);
     if (payment) payment.value = paymentType;
     if (address) address.value = orderPreview && ordersEndpoint ? 'Тестовый адрес' : '';
@@ -512,9 +507,29 @@
 
   cards.forEach(card => $$('.v9-booking-btn, [data-book-fulfillment], [data-book-payment]', card).forEach(button => {
     button.addEventListener('click', () => {
-      void openBooking(card, button.dataset.bookFulfillment || 'pickup', button.dataset.bookPayment || 'full');
+      void openBooking(card, button.dataset.bookFulfillment || (new URLSearchParams(location.search).get('fulfillment') === 'delivery' ? 'delivery' : 'pickup'), button.dataset.bookPayment || 'full');
     });
   }));
+  // Deep links from the home page and product pages use the same form.
+  const deepLink = new URLSearchParams(location.search);
+  const linkedCard = cards.find(card => card.id === deepLink.get('book'));
+  if (linkedCard) {
+    const openFromLink = () => {
+      if (bookDialog.open) return;
+      const picker = $('select', linkedCard);
+      const size = deepLink.get('size');
+      const variant = [...picker.options].findIndex(o => !o.disabled && Number(o.value) > 0 && o.textContent.match(/\d+/)?.[0] === size);
+      if (size && variant < 0) return; // Never silently substitute an unavailable selected height.
+      if (variant >= 0) {
+        picker.selectedIndex = variant;
+        picker.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+      const method = deepLink.get('fulfillment');
+      void openBooking(linkedCard, Object.hasOwn(bookingMethods,method) ? method : 'pickup', deepLink.get('payment') === 'split' ? 'split' : 'full');
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',openFromLink,{once:true});
+    else setTimeout(openFromLink,0);
+  }
   bookForm?.addEventListener('submit',e=>{
     e.preventDefault();
     if (!booking) return;
@@ -563,8 +578,11 @@
   // Direct order button: opening correct copyable context for all messengers
   cards.forEach(card=>{
     const btn=$('.tree-order',card);if(!btn)return;
-    btn.addEventListener('click',e=>{
-      e.preventDefault();const x=cardData(card);
+    btn.addEventListener('click',async e=>{
+      e.preventDefault();
+      if (ordersSetup && !ordersEndpoint) await ordersSetup;
+      if (usesWebsiteOrders()) { void openBooking(card, 'pickup', 'full'); return; }
+      const x=cardData(card);
       const price = x.price > 0 ? ', ' + (x.vk ? 'цена в ВК (нужно подтвердить) ' : 'цена ') + fmt(x.price) : '';
       const request = x.price > 0 ? 'наличие' : 'цену и наличие';
       const cityNote = regionalCity?.trim() ? '\nГород доставки: ' + regionalCity.trim() : '';

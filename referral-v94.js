@@ -100,7 +100,15 @@
       <a class="sc-stock-notice__action" href="${href}">${action} <span aria-hidden="true">→</span></a>`;
     if(homeTarget){homeTarget.before(notice);notice.classList.add('sc-stock-notice--home');}
     else if(catalogHeader){catalogHeader.after(notice);notice.classList.add('sc-stock-notice--catalog');}
-    else{detailCrumb.after(notice);notice.classList.add('sc-stock-notice--detail');}
+    else {
+      detailCrumb.after(notice);
+      notice.classList.add('sc-stock-notice--detail');
+      if (detailBooking) {
+        const actionLink = notice.querySelector('.sc-stock-notice__action');
+        new MutationObserver(() => { actionLink.href = detailBooking.href; })
+          .observe(detailBooking, {attributes: true, attributeFilter: ['href']});
+      }
+    }
 
     if(!document.getElementById('sc-stock-notice-styles')){
       const style=document.createElement('style');
@@ -679,4 +687,31 @@
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+})();
+
+/* December: route regional purchase requests to the shared catalogue form. */
+(()=>{
+ 'use strict';
+ const path=location.pathname;
+ if(!/\/(?:dostavka|elki-birobidzhan|elki-komsomolsk-na-amure)\.html$/.test(path))return;
+ const city=path.includes('birobidzhan')?'Биробиджан':path.includes('komsomolsk')?'Комсомольск-на-Амуре':'';
+ function route(dest,model,height){
+   const u=new URL('/trees.html',location.origin);
+   if(dest)u.searchParams.set('delivery_city',dest);
+   if(model)u.searchParams.set('model_search',model);
+   if(height)u.searchParams.set('height',height);
+   for(const [k,v] of new URLSearchParams(location.search))if(k.startsWith('utm_')||k==='yclid'||k==='ref'||k==='orders_test')u.searchParams.set(k,v);
+   u.hash='tree-catalog';return u;
+ }
+ function ready(){
+   const f=document.getElementById('v9-delivery-form');
+   if(f){
+     f.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();if(!f.reportValidity())return;const d=new FormData(f);location.assign(route(String(d.get('city')||city).trim(),String(d.get('model')||'').trim(),String(d.get('height')||'')).href);},true);
+     const note=document.querySelector('.regional-form-note');if(note)note.textContent='Выберите модель в каталоге и оставьте телефон — заявку получит магазин.';
+   }
+   if(city)for(const a of document.querySelectorAll('a[href]')){
+     const t=a.textContent.trim();if(/^(?:заказать|оформить заявку|купить).{0,30}$/i.test(t)&&/^(https:\/\/(?:t\.me|wa\.me)\/)/.test(a.href))a.href=route(city,'','').href;
+   }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();

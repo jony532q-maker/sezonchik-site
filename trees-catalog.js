@@ -3,8 +3,8 @@
 function normalizeTreeSearch(text){return String(text).toLowerCase().replace(/ё/g,'е').replace(/[\s–—-]+/g,'');}
 function eligibleTreeVariants(variants, height, budget) {
   return variants
-    .map((variant, index) => ({height: variant.height, price: variant.price, index}))
-    .filter(variant => (!height || variant.height === Number(height)) &&
+    .map((variant, index) => ({...variant, index}))
+    .filter(variant => !variant.soldOut && (!height || variant.height === Number(height)) &&
       (!budget || (variant.price > 0 && variant.price <= Number(budget))));
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={normalizeTreeSearch,eligibleTreeVariants};
@@ -32,6 +32,7 @@ if (catalogCity && catalogDestination) {
   }
   catalogDestination.hidden = false;
 }
+const requestedModel=queryOptions.get('model_search'); if(requestedModel && search) search.value=requestedModel.slice(0,120);
 const urlType=queryOptions.get('type');if(type&&['lit','snow','mixed'].includes(urlType))type.value=urlType;
 const urlHeight=queryOptions.get('height');if(urlHeight&&[...height.options].some(o=>o.value===urlHeight))height.value=urlHeight;
 const urlBudget=queryOptions.get('budget');if (/^[1-9]\d{0,6}$/.test(urlBudget ?? '')) budget.value = urlBudget;
@@ -49,10 +50,36 @@ const models = cards.map((card, index) => {
     spec: card.querySelector('.shop-variant-spec'),
     name: card.querySelector('h2').textContent,
     code: link.dataset.code,
-    variants: [...select.options].map(option => ({ height: parseInt(option.textContent, 10), price: Number(option.value) }))
+    variants: [...select.options].map(option => ({ height: parseInt(option.textContent, 10), price: Number(option.value), soldOut: option.dataset.stock === "sold-out" }))
   };
 });
-function updatePrice(model){if(model.soon){const variant=model.variants[model.select.selectedIndex];model.price.textContent='Цена после поступления';model.link.href='https://wa.me/79990821045?text='+encodeURIComponent('Здравствуйте! Подскажите, когда появится ёлка «'+model.name+'», '+model.code+', '+variant.height+' см?');return;}const variant=model.variants[model.select.selectedIndex];const option=model.select.options[model.select.selectedIndex];
+const favoritesKey = 'sezonchik.catalog.favorites.v1';
+let favorites = new Set();
+try {const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]'); if (Array.isArray(saved)) favorites = new Set(saved.filter(id => models.some(m => m.card.id === id)));} catch (_) {}
+let favoritesOnly = false;
+const favoritesFilter = document.getElementById('sc-favorites-filter');
+function syncFavorites() {
+  if (favoritesFilter) {favoritesFilter.textContent = (favoritesOnly ? '✓ ' : '♡ ') + 'Избранное (' + favorites.size + ')'; favoritesFilter.setAttribute('aria-pressed', String(favoritesOnly));}
+  for (const model of models) {const b = model.card.querySelector('.sc-card-favorite'); if (!b) continue; const on = favorites.has(model.card.id); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '♥ В избранном' : '♡ В избранное';}
+}
+function syncSizeButtons(model) {
+  if (!model.sizeButtons) return;
+  model.sizeButtons.forEach((b, i) => {const option = model.select.options[i]; const sold = model.variants[i].soldOut; b.hidden = option.hidden && !sold; b.disabled = option.disabled || sold || !(model.variants[i].price > 0); b.setAttribute('aria-pressed', String(i === model.select.selectedIndex));});
+}
+models.forEach(model => {
+  const label = model.select.closest('.sc-card-size-select');
+  if (label) {
+    const group = document.createElement('div'); group.className = 'sc-card-size-picker';
+    const heading = document.createElement('span'); heading.className = 'sc-card-size-title'; heading.textContent = 'Высота, см'; group.append(heading);
+    const sizes = document.createElement('div'); sizes.className = 'sc-card-size-buttons'; sizes.setAttribute('role','group'); sizes.setAttribute('aria-label','Высота ёлки ' + model.name);
+    model.sizeButtons = model.variants.map((v, i) => {const b = document.createElement('button'); b.type = 'button'; b.textContent = String(v.height); b.setAttribute('aria-label', v.height + ' см' + (v.soldOut ? ', распродана' : ', ' + v.price.toLocaleString('ru-RU') + ' ₽')); if(v.soldOut) b.classList.add('sc-size-sold'); b.addEventListener('click', () => {if (b.disabled || model.select.options[i].disabled) return; model.select.selectedIndex = i; model.select.dispatchEvent(new Event('change', {bubbles:true})); b.focus({preventScroll:true});}); sizes.append(b); return b;});
+    group.append(sizes); label.after(group); label.hidden = true; syncSizeButtons(model);
+  }
+  model.card.querySelector('.sc-card-favorite')?.addEventListener('click', () => {const id = model.card.id; if (favorites.has(id)) favorites.delete(id); else favorites.add(id); try {localStorage.setItem(favoritesKey, JSON.stringify([...favorites]));} catch (_) {} syncFavorites(); if(favoritesOnly) applyFilters();});
+});
+if (favoritesFilter) {favoritesFilter.hidden = false; favoritesFilter.addEventListener('click', () => {favoritesOnly = !favoritesOnly; syncFavorites(); applyFilters();});}
+syncFavorites();
+function updatePrice(model){syncSizeButtons(model);if(model.soon){const variant=model.variants[model.select.selectedIndex];model.price.textContent='Цена после поступления';model.link.href='https://wa.me/79990821045?text='+encodeURIComponent('Здравствуйте! Подскажите, когда появится ёлка «'+model.name+'», '+model.code+', '+variant.height+' см?');return;}const variant=model.variants[model.select.selectedIndex];const option=model.select.options[model.select.selectedIndex];
 if (model.heightLabel) model.heightLabel.textContent = variant.height + ' см';
 if (model.spec) {
   model.spec.textContent = option.dataset.diameter
@@ -74,7 +101,13 @@ if (!(variant.price > 0)) {
   );
   return;
 }
-const season=Number(option?.dataset.seasonPrice||0);const current=variant.price.toLocaleString('ru-RU')+' ₽';const planned=season>variant.price?'<span class="sc-season-label">Планируемая цена в сезон</span><del class="sc-season-cross">'+season.toLocaleString('ru-RU')+' ₽</del>':'';model.price.innerHTML=planned+'<span class="sc-price-now-label">Сейчас по предсезонной цене</span><span class="tree-price-current sc-price-now">'+current+'</span>';model.link.href='https://t.me/sezonchik_dv?text='+encodeURIComponent(model.card.classList.contains('tree-product-vk')?'Здравствуйте! Интересует ёлка «'+model.name+'», '+model.code+', '+variant.height+' см. В ВК указана цена '+variant.price.toLocaleString('ru-RU')+' ₽. Подтвердите, пожалуйста, актуальную цену и наличие.':'Здравствуйте! Интересует ёлка «'+model.name+'», '+model.code+', '+variant.height+' см, цена '+variant.price.toLocaleString('ru-RU')+' ₽. Подскажите наличие.');}
+const current = variant.price.toLocaleString('ru-RU') + ' ₽';
+model.price.replaceChildren();
+const amount = document.createElement('span');
+amount.className = 'tree-price-current sc-price-now';
+amount.textContent = current;
+model.price.append(amount);
+model.link.href='https://t.me/sezonchik_dv?text='+encodeURIComponent(model.card.classList.contains('tree-product-vk')?'Здравствуйте! Интересует ёлка «'+model.name+'», '+model.code+', '+variant.height+' см. В ВК указана цена '+variant.price.toLocaleString('ru-RU')+' ₽. Подтвердите, пожалуйста, актуальную цену и наличие.':'Здравствуйте! Интересует ёлка «'+model.name+'», '+model.code+', '+variant.height+' см, цена '+variant.price.toLocaleString('ru-RU')+' ₽. Подскажите наличие.');}
 function arrange() {
   if (filterSummary) {
     const labels = [height.selectedOptions[0].textContent.trim(), sort.selectedOptions[0].textContent.trim()];
@@ -136,7 +169,7 @@ function applyFilters() {
       (type.value === 'lit' && /литая|литые|литой/.test(kind)) ||
       (type.value === 'snow' && /заснежен|снежн/.test(kind)) ||
       (type.value === 'mixed' && /комбинирован/.test(kind));
-    model.card.hidden = !eligible.length || !match || !matchesType;
+    model.card.hidden = !eligible.length || !match || !matchesType || (favoritesOnly && !favorites.has(model.card.id));
     if (eligible.length) {
       const allowed = new Set(eligible.map(variant => variant.index));
       [...model.select.options].forEach((option, index) => {
@@ -151,8 +184,8 @@ function applyFilters() {
     }
   });
   document.getElementById('tree-count').textContent =
-    'Найдено моделей: ' + count + (previews ? ' · Анонсы: ' + previews : '');
-  document.getElementById('tree-empty').hidden = count > 0;
+    (favoritesOnly ? 'В избранном по фильтрам: ' : 'Найдено моделей: ') + count + (previews ? ' · Анонсы: ' + previews : '');
+  document.getElementById('tree-empty').hidden = count + previews > 0;
   arrange();
 }
 models.forEach(model=>{model.select.addEventListener('change',()=>{updatePrice(model);arrange();});model.link.addEventListener('click',()=>{try{window.ym&&window.ym(110645856,'reachGoal','tree_order_click',{model:model.code,height:model.variants[model.select.selectedIndex].height});}catch(e){}});});
@@ -179,7 +212,7 @@ sort.addEventListener('change', () => {
   try { history.replaceState(history.state, '', url); } catch (_) {}
   arrange();
 });
-let timer;search.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(applyFilters,120);});document.getElementById('tree-reset').addEventListener('click',()=>{clearTimeout(timer);height.value='';budget.value='';search.value='';sortOverride=null;if(type)type.value='';const url=new URL(location.href);['height','budget','type','sort'].forEach(key=>url.searchParams.delete(key));try{history.replaceState(history.state,'',url);}catch(e){}models.forEach(m=>m.select.selectedIndex=0);applyFilters();});applyFilters();
+let timer;search.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(applyFilters,120);});document.getElementById('tree-reset').addEventListener('click',()=>{clearTimeout(timer);favoritesOnly=false;syncFavorites();height.value='';budget.value='';search.value='';sortOverride=null;if(type)type.value='';const url=new URL(location.href);['height','budget','type','sort'].forEach(key=>url.searchParams.delete(key));try{history.replaceState(history.state,'',url);}catch(e){}models.forEach(m=>m.select.selectedIndex=0);applyFilters();});applyFilters();
 const viewer=document.getElementById('tree-viewer');let photos=[],photoIndex=0,photoName='',oldOverflow='';
 function showPhoto(){viewer.querySelector('img').src=photos[photoIndex];viewer.querySelector('img').alt=photoName+', фото '+(photoIndex+1);viewer.querySelector('.viewer-caption').textContent=photoName+' · '+(photoIndex+1)+' / '+photos.length;viewer.querySelector('.viewer-prev').disabled=photoIndex===0;viewer.querySelector('.viewer-next').disabled=photoIndex===photos.length-1;}
 if(viewer&&typeof viewer.showModal==='function'){
