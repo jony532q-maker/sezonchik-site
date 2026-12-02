@@ -119,6 +119,10 @@ function arrange() {
   const direction = sort.value === 'asc' ? 1 : sort.value === 'desc' ? -1 : 0;
   [...models].sort((a, b) => {
     if (a.soon !== b.soon) return Number(a.soon) - Number(b.soon);
+    if (sort.value === 'hits') {
+      const hits = new Set(['Селена','Стелла','Адель','Гармония','Императрица','Жемчужина','Грация','Метелица']);
+      return Number(hits.has(b.name.trim())) - Number(hits.has(a.name.trim())) || a.index - b.index;
+    }
     if (!direction) return a.index - b.index;
     const priceA = a.variants[a.select.selectedIndex].price;
     const priceB = b.variants[b.select.selectedIndex].price;
@@ -194,17 +198,17 @@ height.addEventListener('change', () => {
   saveCatalogHeight();
   applyFilters();
 });
-budget.addEventListener('change', () => {
-  if (!budget.validity.valid) {
-    budget.reportValidity();
-    return;
-  }
+function applyBudget() {
+  if (!budget.validity.valid) return;
   const url = new URL(location.href);
   if (budget.value) url.searchParams.set('budget', budget.value);
   else url.searchParams.delete('budget');
   try { history.replaceState(history.state, '', url); } catch (_) {}
   applyFilters();
-});
+}
+let budgetTimer;
+budget.addEventListener('input', () => {clearTimeout(budgetTimer); budgetTimer=setTimeout(applyBudget, 250);});
+budget.addEventListener('change', () => {clearTimeout(budgetTimer); if(!budget.validity.valid){budget.reportValidity();return;} applyBudget();});
 sort.addEventListener('change', () => {
   sortOverride = sort.value;
   const url = new URL(location.href);
