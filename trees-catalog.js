@@ -192,7 +192,8 @@ function applyFilters() {
   document.getElementById('tree-empty').hidden = count + previews > 0;
   arrange();
 }
-models.forEach(model=>{model.select.addEventListener('change',()=>{updatePrice(model);arrange();});model.link.addEventListener('click',()=>{try{window.ym&&window.ym(110645856,'reachGoal','tree_order_click',{model:model.code,height:model.variants[model.select.selectedIndex].height});}catch(e){}});});
+// Changing a size is local to the card. Only catalog controls may rearrange the grid.
+models.forEach(model=>{model.select.addEventListener('change',()=>updatePrice(model));model.link.addEventListener('click',()=>{try{window.ym&&window.ym(110645856,'reachGoal','tree_order_click',{model:model.code,height:model.variants[model.select.selectedIndex].height});}catch(e){}});});
 if(type)type.addEventListener('change',()=>{const url=new URL(location.href);if(type.value)url.searchParams.set('type',type.value);else url.searchParams.delete('type');try{history.replaceState(null,'',url.pathname+url.search+url.hash);}catch(e){}applyFilters();});
 height.addEventListener('change', () => {
   saveCatalogHeight();
