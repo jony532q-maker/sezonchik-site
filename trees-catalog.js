@@ -66,13 +66,20 @@ function syncSizeButtons(model) {
   if (!model.sizeButtons) return;
   model.sizeButtons.forEach((b, i) => {const option = model.select.options[i]; const sold = model.variants[i].soldOut; b.hidden = option.hidden && !sold; b.disabled = option.disabled || sold || !(model.variants[i].price > 0); b.setAttribute('aria-pressed', String(i === model.select.selectedIndex));});
 }
+// Count only explicit size choices, not catalog filters or booking deep links.
+function trackSizeChoice(model, index) {
+  if (queryOptions.get('orders_test') === '1') return;
+  const variant = model.variants[index];
+  if (!variant || variant.soldOut || !(variant.price > 0) || model.soon) return;
+  try { if (typeof window.ym === 'function') window.ym(110645856, 'reachGoal', 'sc_funnel_size_choice', { model: model.code, height: variant.height }); } catch (_) {}
+}
 models.forEach(model => {
   const label = model.select.closest('.sc-card-size-select');
   if (label) {
     const group = document.createElement('div'); group.className = 'sc-card-size-picker';
     const heading = document.createElement('span'); heading.className = 'sc-card-size-title'; heading.textContent = 'Высота, см'; group.append(heading);
     const sizes = document.createElement('div'); sizes.className = 'sc-card-size-buttons'; sizes.setAttribute('role','group'); sizes.setAttribute('aria-label','Высота ёлки ' + model.name);
-    model.sizeButtons = model.variants.map((v, i) => {const b = document.createElement('button'); b.type = 'button'; b.textContent = String(v.height); b.setAttribute('aria-label', v.height + ' см' + (v.soldOut ? ', распродана' : ', ' + v.price.toLocaleString('ru-RU') + ' ₽')); if(v.soldOut) b.classList.add('sc-size-sold'); b.addEventListener('click', () => {if (b.disabled || model.select.options[i].disabled) return; model.select.selectedIndex = i; model.select.dispatchEvent(new Event('change', {bubbles:true})); b.focus({preventScroll:true});}); sizes.append(b); return b;});
+    model.sizeButtons = model.variants.map((v, i) => {const b = document.createElement('button'); b.type = 'button'; b.textContent = String(v.height); b.setAttribute('aria-label', v.height + ' см' + (v.soldOut ? ', распродана' : ', ' + v.price.toLocaleString('ru-RU') + ' ₽')); if(v.soldOut) b.classList.add('sc-size-sold'); b.addEventListener('click', (event) => {if (b.disabled || model.select.options[i].disabled) return; if (event.isTrusted && model.select.selectedIndex !== i) trackSizeChoice(model, i); model.select.selectedIndex = i; model.select.dispatchEvent(new Event('change', {bubbles:true})); b.focus({preventScroll:true});}); sizes.append(b); return b;});
     group.append(sizes); label.after(group); label.hidden = true; syncSizeButtons(model);
   }
   model.card.querySelector('.sc-card-favorite')?.addEventListener('click', () => {const id = model.card.id; if (favorites.has(id)) favorites.delete(id); else favorites.add(id); try {localStorage.setItem(favoritesKey, JSON.stringify([...favorites]));} catch (_) {} syncFavorites(); if(favoritesOnly) applyFilters();});
@@ -193,7 +200,7 @@ function applyFilters() {
   arrange();
 }
 // Changing a size is local to the card. Only catalog controls may rearrange the grid.
-models.forEach(model=>{model.select.addEventListener('change',()=>updatePrice(model));model.link.addEventListener('click',()=>{try{window.ym&&window.ym(110645856,'reachGoal','tree_order_click',{model:model.code,height:model.variants[model.select.selectedIndex].height});}catch(e){}});});
+models.forEach(model=>{model.select.addEventListener('change',event=>{if(event.isTrusted)trackSizeChoice(model,model.select.selectedIndex);updatePrice(model);});model.link.addEventListener('click',()=>{try{window.ym&&window.ym(110645856,'reachGoal','tree_order_click',{model:model.code,height:model.variants[model.select.selectedIndex].height});}catch(e){}});});
 if(type)type.addEventListener('change',()=>{const url=new URL(location.href);if(type.value)url.searchParams.set('type',type.value);else url.searchParams.delete('type');try{history.replaceState(null,'',url.pathname+url.search+url.hash);}catch(e){}applyFilters();});
 height.addEventListener('change', () => {
   saveCatalogHeight();
