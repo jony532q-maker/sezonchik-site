@@ -179,7 +179,13 @@ textarea{resize:vertical;min-height:125px}
 .footer{padding:19px 0;border-top:1px solid #394d5e}
 .footer-in{display:flex;align-items:center;justify-content:space-between;gap:13px}
 .footer a{font-size:.83rem;color:#d4e0eb}
-.sticky{display:none}
+.sticky{display:block;position:fixed;z-index:8;right:24px;bottom:24px;background:transparent}
+.sticky .wrap{width:auto;margin:0}
+.sticky .btn:not(.sticky-call){display:none}
+.sticky .sticky-call{min-height:56px;padding:13px 22px;gap:10px;font-size:1.04rem;box-shadow:0 6px 24px #10182150;border:1px solid #ee9b40;border-radius:14px}
+.sticky .sticky-call .icon{width:24px;height:24px}
+@media(min-width:751px){body{padding-bottom:90px}}
+@media(max-width:750px){html{scroll-padding-bottom:calc(132px + env(safe-area-inset-bottom))}}
 .lightbox{border:0;background:#13212e;color:white;border-radius:14px;width:min(940px,calc(100% - 24px));padding:10px;max-height:calc(100dvh - 24px);margin:auto}
 .lightbox::backdrop{background:#09111eea}
 .lightbox img{margin:0 auto;border-radius:8px;max-height:calc(100dvh - 126px);object-fit:contain}
@@ -192,7 +198,7 @@ textarea{resize:vertical;min-height:125px}
  .top-nav{gap:17px}.hero-grid{gap:26px}
 }
 @media(max-width:750px){
- body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
  .wrap{width:calc(100% - 30px)}
  .top-in{height:60px}.top-nav{display:none}
  .hero{padding:23px 0 27px}.hero-grid,.dispatch-grid,.faq-grid{grid-template-columns:1fr}
@@ -208,7 +214,11 @@ textarea{resize:vertical;min-height:125px}
  .steps{gap:10px}
  .closing-in{align-items:flex-start;flex-direction:column}
  .sticky{display:block;position:fixed;z-index:8;inset:auto 0 0;background:#111a24f7;border-top:1px solid #546c80;padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
- .sticky .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.sticky .btn{min-height:55px;flex-direction:column;gap:3px;padding:6px 2px;font-size:.69rem;border-radius:9px;white-space:nowrap}.sticky .btn .icon{width:19px;height:19px}.sticky .telegram .icon{color:#90d1fc}.sticky .max .icon{color:#d0bbff}
+ .sticky .wrap{display:grid;width:calc(100% - 30px);margin-inline:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .sticky .btn,.sticky .btn:not(.sticky-call){display:inline-flex;min-height:43px;flex-direction:row;gap:5px;padding:6px 3px;font-size:.73rem;border-radius:9px;white-space:nowrap}
+ .sticky .btn .icon{width:17px;height:17px}.sticky .telegram .icon{color:#90d1fc}.sticky .max .icon{color:#d0bbff}
+ .sticky .sticky-call{grid-column:1/-1;min-height:54px;padding:10px 12px;font-size:1.08rem;gap:10px;border-radius:11px;box-shadow:none}
+ .sticky .sticky-call .icon{width:22px;height:22px}
 }
 @media(max-width:390px){
  .wrap{width:calc(100% - 22px)}
@@ -424,7 +434,7 @@ textarea{resize:vertical;min-height:125px}
 </footer>
 <div class="sticky dark" role="region" aria-label="Быстрая связь">
  <div class="wrap">
-  <a class="btn b-heat" data-goal="otogrev_call" href="tel:+79990821045"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Позвонить</a>
+  <a class="btn b-heat sticky-call" data-goal="otogrev_call" href="tel:+79990821045" aria-label="Вызвать мастера, позвонить по номеру +7 999 082-10-45"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Вызвать мастера</a>
   <a class="btn b-wa" data-compose-wa data-goal="otogrev_whatsapp" href="https://wa.me/79990821045?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B2%20%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B5.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D1%81%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%D0%B5%20%D0%BF%D1%80%D0%B8%D0%B5%D1%85%D0%B0%D1%82%D1%8C." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
   <a class="btn b-dark telegram" data-goal="otogrev_telegram" href="https://t.me/sezonchik_dv" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Telegram</a>
   <a class="btn b-dark max" data-goal="otogrev_max" href="https://max.ru/u/f9LHodD0cOKMAfWlSrQmoOvqZS6hsseb9IlozSs_RJ3K-2sTEZJpJSRAh98" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-max-chat"/></svg>MAX</a>
