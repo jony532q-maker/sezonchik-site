@@ -396,6 +396,7 @@ textarea{resize:vertical;min-height:125px}
 @media(max-width:750px){.hero .hero-call{grid-template-columns:19px minmax(0,1fr) 19px;gap:3px;padding-inline:7px}.hero .hero-call>span{line-height:1.2}}
 
 .guide-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.guide-links a{border:1px solid #cbdde8;border-radius:12px;padding:12px 14px;background:#fff;justify-content:space-between}.guide-links a .icon{flex-shrink:0}@media(max-width:750px){.guide-links{grid-template-columns:1fr}}
+.hero-quick-links{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:0}.hero-quick-links .text-link{min-height:40px}.warm-form{display:grid;gap:8px;background:#fff;border:1px solid #c1d8e6;border-radius:18px;padding:clamp(16px,3vw,26px);min-width:0}.warm-form label{color:#173b57;line-height:1.35}.warm-form label small{color:#526171}.warm-form input,.warm-form select{background:#f4f9fc;color:#102538;color-scheme:light;border-color:#acc4d5}.warm-form input::placeholder{color:#607786}.warm-date-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.warm-date-grid>div{min-width:0}.warm-form input[type=date],.warm-form input[type=time]{width:100%;min-width:0;max-width:100%;margin-top:5px;appearance:auto}.warm-consent{display:flex;align-items:flex-start;gap:10px;margin-top:8px}.warm-consent input{width:20px;min-height:20px;height:20px;margin-top:2px;flex-shrink:0;accent-color:#1477aa}.warm-consent a{color:#174965;text-decoration:underline}.warm-form #warm-submit:disabled{opacity:.55;cursor:not-allowed}.warm-form #warm-result{font-size:.87rem;color:#173b57}.warm-form #warm-result:empty{display:none}.warm-note{font-size:.8rem;color:#526171}.warm-form #warm-captcha{min-width:0;max-width:100%;overflow:auto}.warm-date-grid input{font-size:16px}@media(max-width:750px){.hero-quick-links{column-gap:12px}.hero-quick-links .text-link{font-size:.75rem;min-height:36px}.warm-date-grid{grid-template-columns:1fr;gap:7px}.warm-form #warm-submit{width:100%}}
 </style>
 </head>
 <body>
@@ -446,7 +447,7 @@ textarea{resize:vertical;min-height:125px}
      <a class="btn telegram" data-goal="otogrev_telegram" href="https://t.me/sezonchik_dv" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Telegram</a>
      <a class="btn max" data-goal="otogrev_max" href="https://max.ru/u/f9LHodD0cOKMAfWlSrQmoOvqZS6hsseb9IlozSs_RJ3K-2sTEZJpJSRAh98" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-max-chat"/></svg>MAX</a>
     </nav>
-    <a class="text-link" href="#dispatch">Уточнить цену по вашей машине <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="hero-quick-links"><a class="text-link" href="#dispatch">Уточнить цену по вашей машине <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="text-link" href="#appointment" data-booking-open>Записаться заранее <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
    </div>
    <figure class="hero-shot">
     <img alt="Легковая машина под чехлом на выезде мастера по отогреву в Хабаровске" src="assets/otogrev/otogrev-main.webp" width="1700" height="1275" fetchpriority="high">
@@ -540,6 +541,25 @@ textarea{resize:vertical;min-height:125px}
    </div>
   </div>
  </section>
+ <section id="appointment" class="section area" aria-labelledby="appointment-title">
+  <div class="wrap dispatch-grid">
+   <div><p class="eyebrow"><span class="dot"></span>Предварительная запись</p><h2 id="appointment-title">Записаться на отогрев заранее</h2><p class="area-description">Нужно запустить машину к определённому времени? Оставьте заявку с желаемой датой и временем. Мастер свяжется с вами, уточнит стоимость и подтвердит возможность приезда. Это запрос, а не автоматическое бронирование.</p><div class="actions"><button id="warm-open" type="button" class="btn b-heat">Открыть форму записи</button><a class="btn b-soft" href="tel:+79990821045" data-goal="otogrev_call">Позвонить мастеру</a></div><p id="warm-load-status" role="status" class="price-note"></p><noscript><p>Для записи позвоните по номеру +7 (999) 082-10-45.</p></noscript></div>
+   <form id="warm-booking" class="warm-form ym-hide-content ym-disable-keys" hidden>
+    <div class="warm-date-grid"><div><label for="warm-date">Желаемая дата</label><input id="warm-date" name="date" type="date" required></div><div><label for="warm-time">Время (Хабаровск)</label><input id="warm-time" name="time" type="time" required></div></div>
+    <label for="warm-car">Марка и модель автомобиля</label><input name="car" id="warm-car" type="text" required maxlength="100" placeholder="Например, Toyota Corolla">
+    <label for="warm-symptom">Что случилось?</label><select name="symptom" id="warm-symptom"><option value="unknown">Не знаю причину</option><option value="frozen">Не заводится после мороза</option><option value="battery">Стартер щёлкает или еле крутит</option><option value="turns">Стартер крутит, но мотор не запускается</option><option value="exhaust">Подозрение на замёрзший выхлоп</option><option value="spark">Похоже, залило свечи</option><option value="engine">Нужен отогрев двигателя</option><option value="jump">Нужен запуск бустером</option></select>
+    <label for="warm-address">Адрес или ориентир</label><input name="address" id="warm-address" type="text" maxlength="200" required placeholder="Улица, дом или населённый пункт">
+    <label for="warm-phone">Телефон для подтверждения записи</label><input name="phone" id="warm-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required placeholder="+7 (___) ___-__-__">
+    <label for="warm-comment">Комментарий <small>необязательно</small></label><input name="comment" id="warm-comment" type="text" maxlength="250" placeholder="Например, закрытый двор">
+    <div hidden aria-hidden="true"><label>Сайт<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <label class="warm-consent"><input name="consent" type="checkbox" required><span>Согласен на <a href="/consent.html" target="_blank" rel="noopener">обработку персональных данных</a>. <a href="/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>.</span></label>
+    <div id="warm-captcha" aria-label="Проверка безопасности"></div>
+    <button id="warm-submit" type="submit" class="btn b-heat" disabled>Отправить заявку на запись</button>
+    <p id="warm-result" role="status" aria-live="polite"></p>
+    <p class="warm-note">Ожидайте подтверждения мастера. Не вводите платежные данные.</p>
+   </form>
+  </div>
+ </section>
  <section id="area" class="section area" aria-labelledby="area-title">
   <div class="wrap area-grid">
    <div>
@@ -579,6 +599,7 @@ textarea{resize:vertical;min-height:125px}
     <details><summary>Что означает «от 2 500 ₽»?</summary><p>Это минимальная цена отогрева двигателя или выхлопной трубы легкового автомобиля. Скажите, какая у вас машина, что происходит при запуске и где она стоит: мастер подскажет подходящую услугу. Цену отогрева и любых дополнительных работ согласуем до начала.</p></details>
     <details><summary>Можно вызвать мастера в пригород?</summary><p>Да, обслуживаем и пригород Хабаровска. Сообщите населённый пункт и адрес, чтобы согласовать время и стоимость выезда.</p></details>
     <details><summary>Если после отогрева машина не заведётся?</summary><p>За отогрев платите только за результат: если двигатель не удалось запустить, за отогрев не платите. Другие работы не начинаем без вашего согласия.</p></details>
+    <details><summary>Можно записаться на отогрев заранее?</summary><p>Да, <a href="#appointment" data-booking-open>оставьте заявку на удобное время</a>. Мастер уточнит место, стоимость и подтвердит возможность приезда.</p></details>
     <details><summary>Как передать точку, если адреса нет?</summary><p>Нажмите «Передать точку на карте» в сообщении и разрешите браузеру разовый доступ. Точка добавится в черновик. Если доступ отключён, напишите ориентир вручную.</p></details>
    </div>
   </div>
@@ -764,6 +785,66 @@ textarea{resize:vertical;min-height:125px}
   load();window.ym(counter,'reachGoal',link.dataset.goal);
  });
  if(document.readyState==='complete')setTimeout(load,1500);else window.addEventListener('load',function(){setTimeout(load,1500);},{once:true});
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var endpoint='https://functions.yandexcloud.net/d4eukn4ufpfmcmlqbavs';
+  var form=document.getElementById('warm-booking'),opener=document.getElementById('warm-open'),loadStatus=document.getElementById('warm-load-status'),result=document.getElementById('warm-result'),submit=document.getElementById('warm-submit'),captcha=document.getElementById('warm-captcha');
+  if(!form||!opener)return;
+  var loading=false,ready=false,widgetId=null,token='',pending=false,finished=false;
+  function localNow(d){var parts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Vladivostok',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);var p={};parts.forEach(function(a){p[a.type]=a.value});return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;}
+  function message(t){result.textContent=t;}
+  function toggle(){submit.disabled=!ready||!token||pending||finished;}
+  function reset(){token='';toggle();try{if(widgetId!==null&&window.smartCaptcha)window.smartCaptcha.reset(widgetId);}catch(_){}}
+  function captchaFailed(){loading=false;ready=false;toggle();loadStatus.textContent='Не удалось загрузить проверку. Для записи позвоните мастеру.';message('Проверка безопасности недоступна. Позвоните мастеру, чтобы согласовать время.');}
+  async function open(){
+    if(loading||ready||finished)return;
+    loading=true;opener.disabled=true;loadStatus.textContent='Проверяем возможность отправки заявки…';
+    var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort()},7500);
+    try{
+      var response=await fetch(endpoint,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal});
+      if(!response.ok)throw Error('config');
+      var config=await response.json();
+      if(config.enabled!==true||config.warming_booking_enabled!==true||typeof config.captcha_key!=='string'||!config.captcha_key)throw Error('not_enabled');
+      var now=localNow(new Date());form.elements.date.min=now.slice(0,10);form.elements.date.max=localNow(new Date(Date.now()+30*86400000)).slice(0,10);
+      form.hidden=false;opener.hidden=true;loadStatus.textContent='Выберите дату и время по Хабаровску. Мастер перезвонит для подтверждения.';
+      window.scWarmCaptchaReady=function(){
+        try{
+          widgetId=window.smartCaptcha.render(captcha,{sitekey:config.captcha_key,hl:'ru',callback:function(t){token=t;toggle()}});
+          window.smartCaptcha.subscribe(widgetId,'token-expired',function(){token='';toggle()});
+          ready=true;loading=false;toggle();
+        }catch(e){captchaFailed()}
+      };
+      var script=document.createElement('script');script.src='https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=scWarmCaptchaReady';script.async=true;script.onerror=captchaFailed;document.head.appendChild(script);
+    }catch(e){loading=false;opener.disabled=false;loadStatus.textContent='Онлайн-запись временно недоступна. Позвоните мастеру, чтобы согласовать время.';}finally{clearTimeout(timer)}
+  }
+  opener.addEventListener('click',open);
+  document.querySelectorAll('[data-booking-open]').forEach(function(a){a.addEventListener('click',open)});
+  if(location.hash==='#appointment')open();
+  window.addEventListener('hashchange',function(){if(location.hash==='#appointment')open()});
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();if(!ready||!token||pending||finished||!form.reportValidity())return;
+    var values=new FormData(form),slot=String(values.get('date'))+'T'+String(values.get('time')),now=localNow(new Date()),last=localNow(new Date(Date.now()+30*86400000));
+    if(slot<=now||slot>last){message('Выберите будущее время, не позднее 30 дней.');form.elements.date.focus();return;}
+    var phone=String(values.get('phone')||'').trim(),digits=phone.replace(/\D/g,'');
+    if(!/^\+?[0-9 ().-]+$/.test(phone)||digits.length<10||digits.length>15){message('Проверьте номер телефона.');form.elements.phone.focus();return;}
+    var car=String(values.get('car')||'').trim(),addr=String(values.get('address')||'').trim();
+    if(!car||!addr){message('Укажите автомобиль и адрес.');return;}
+    if(!form.elements.consent.checked){message('Подтвердите согласие на обработку данных.');return;}
+    if(!window.crypto||!window.crypto.randomUUID){message('Не удалось создать заявку. Позвоните мастеру.');return;}
+    var payload={kind:'otogrev_booking',id:window.crypto.randomUUID(),slot:slot,car:car,address:addr,phone:phone,symptom:String(values.get('symptom')),comment:String(values.get('comment')||'').trim(),consent:true,website:String(values.get('website')||''),captcha:token};
+    pending=true;toggle();message('Отправляем запрос на запись…');var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},15000);
+    try{
+      var r=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal});var answer=await r.json();
+      if(r.ok&&answer.notified===true&&/^[0-9A-F]{8}$/.test(answer.order_number||'')){
+        finished=true;form.reset();reset();submit.textContent='Заявка отправлена ✓';message('Заявка № '+answer.order_number+' доставлена мастеру. Он свяжется с вами для подтверждения времени и цены.');
+      }else if(r.status===400||r.status===403||r.status===503){message('Заявка не принята. Проверьте поля и пройдите проверку снова либо позвоните мастеру.');reset();}
+      else {finished=true;message('Не удалось подтвердить доставку заявки. Не отправляйте её повторно: позвоните мастеру для проверки.');reset();}
+    }catch(error){finished=true;message('Не удалось подтвердить доставку заявки. Позвоните мастеру для проверки, чтобы не создавать дубль.');reset();}
+    finally{clearTimeout(timer);pending=false;toggle();}
+  });
 })();
 </script>
 </body>
