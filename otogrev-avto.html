@@ -387,6 +387,14 @@ textarea{resize:vertical;min-height:125px}
  .footer-in{flex-direction:column;align-items:center}
 }
 
+
+/* Keep both lines of the main call button centered, independent of the icon. */
+.hero .hero-call{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;gap:4px;justify-content:initial;align-items:center;text-align:center}
+.hero .hero-call>span{grid-column:2;text-align:center;justify-self:stretch}
+.hero .hero-call>.icon:first-child{grid-column:1;justify-self:start}
+.hero .hero-call>.call-arrow{grid-column:3;justify-self:end}
+@media(max-width:750px){.hero .hero-call{grid-template-columns:19px minmax(0,1fr) 19px;gap:3px;padding-inline:7px}.hero .hero-call>span{line-height:1.2}}
+
 </style>
 </head>
 <body>
