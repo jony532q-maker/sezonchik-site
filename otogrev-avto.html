@@ -243,11 +243,124 @@ textarea{resize:vertical;min-height:125px}
 .area-card .text-link{justify-self:start}
 @media(max-width:750px){.area-grid{grid-template-columns:1fr}.area-card .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Winter service refresh: real photography, clearer hierarchy, no external dependencies. */
+:root{--ink:#071725;--ink2:#102538;--paper:#f0f6fa;--ice:#e6f4fd;--heat:#ffad2e;--hot:#ff7900;--line:#cbdde8;--radius:18px}
+.top{background:#071521;border-color:#263e51}
+.top-in{height:66px}.brand strong{font-size:1.04rem;letter-spacing:.025em}.brand small{font-size:.68rem}
+.mark{background:transparent;color:var(--heat);width:38px;height:38px}.mark .icon{width:34px;height:34px}
+.top-nav a:hover,.text-link:hover{color:#d06800}.top .phone .icon{color:var(--heat)}
+.hero{background:#071725;padding:30px 0 34px;position:relative;isolation:isolate}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;min-height:475px;gap:0;align-items:center}
+.hero-copy{position:relative;z-index:2;max-width:620px;width:55%;padding:12px 0}
+.hero .tag{display:inline-flex;color:#ffba53;border:1px solid #ffab32;border-radius:999px;padding:7px 12px;text-transform:none;letter-spacing:.015em;font-size:.81rem;background:#071725de}
+.hero .dot{background:#ffb13b;box-shadow:none}
+.hero-kicker{font-size:clamp(2.6rem,4.7vw,4.8rem);line-height:1.05;letter-spacing:-.055em;font-weight:840;margin:17px 0 5px;color:#fff}
+.hero h1{font-size:clamp(1.38rem,2.4vw,2.32rem);line-height:1.15;letter-spacing:-.035em;margin:0 0 10px;color:#eff8ff}
+.hero h1 span{display:inline;color:inherit}
+.hero .lede{font-size:.95rem;line-height:1.5;color:#d9e8f4;max-width:41ch}
+.hero .numbers{display:block;border:0;margin:18px 0 14px;padding:0}
+.hero .numbers>div+div{border:0;padding:0;margin-top:12px}
+.hero-price strong{display:inline-block;background:linear-gradient(100deg,#ffbf45,#ff8a0a);color:#071725;font-size:clamp(2.05rem,3.8vw,3.55rem);line-height:1;padding:10px 24px 12px 15px;border-radius:8px;letter-spacing:-.06em;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.hero-price strong span{font-size:.56em;letter-spacing:-.02em}
+.hero-price small{font-size:.78rem;color:#c9dfef;margin-top:7px}
+.hero-benefits{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:485px}
+.hero-benefit{display:flex;align-items:center;gap:8px;color:#f5fbff;min-width:0}
+.hero-benefit+.hero-benefit{border-left:1px solid #547084;padding-left:12px}
+.hero-benefit .icon{color:var(--heat);width:31px;height:31px}
+.hero-benefit strong{font-size:.91rem;line-height:1.25;letter-spacing:0;white-space:normal}
+.hero-benefit small{font-size:.66rem;line-height:1.3;margin-top:3px}
+.hero .actions{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px;max-width:512px}
+.b-heat{background:linear-gradient(120deg,#ffbd43,#ff860b);color:#0a1823;border:1px solid #ffb13b;box-shadow:0 6px 18px #f57a001c}
+.hero-call{justify-content:space-between;font-size:1.15rem;font-weight:820;text-align:left;min-height:59px}
+.hero-call span{display:block;min-width:0}.hero-call small{display:block;font-size:.81rem;margin-top:3px;font-weight:660}
+.hero-call .icon{width:24px;height:24px}.hero-call .call-arrow{width:19px;height:19px}
+.hero-messengers{max-width:512px;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+.hero-messengers .btn{min-height:41px;border-color:#58758b;background:#10293b}
+.hero .text-link{color:#c6ddef;font-size:.8rem;margin-top:0;min-height:40px}
+.hero-shot{position:absolute;inset:0 calc((min(1200px,100vw - 64px) - 100vw)/2) 0 34%;border:0;border-radius:0;background:#102b40;z-index:1;overflow:hidden}
+.hero-shot img{height:100%;width:100%;aspect-ratio:auto;object-fit:cover;object-position:67% 49%}
+.hero-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071725 0%,rgba(7,23,37,.9) 12%,rgba(7,23,37,.36) 32%,transparent 62%),linear-gradient(0deg,#07172570,transparent 30%);pointer-events:none}
+.hero-shot figcaption{z-index:1;inset:auto 24px 10px auto;background:#071725d9;border:1px solid #7f9abb;border-radius:12px;padding:9px 13px;font-size:.72rem;max-width:240px}
+.hero-shot figcaption b{font-size:.88rem}.hero-shot figcaption small{font-size:.7rem}.hero-shot .corner{display:none}
+.pricing{background:linear-gradient(150deg,#edf8ff,#dfeef8);padding:48px 0}
+.price-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.price,.price.primary{border:1px solid #c1d9e9;border-radius:18px;background:#fff;padding:19px 16px;box-shadow:0 5px 15px #1f53700b}
+.price.primary{border-color:#e0ac6d}
+.service-icon{display:grid;place-items:center;background:#e8f4fc;color:#173b57;border-radius:13px;width:48px;height:48px;margin:0 0 10px}
+.service-icon .icon{width:30px;height:30px;stroke-width:1.85}
+.price.primary .service-icon{background:#fff0d6;color:#81511f}
+.price .eyebrow{font-size:.64rem;letter-spacing:.065em}
+.price h3{margin:6px 0 10px;letter-spacing:-.035em}
+.price .amount{color:#bd4d00;font-size:clamp(1.6rem,2.55vw,2.36rem);letter-spacing:-.065em}
+.price .desc{font-size:.84rem;margin-top:8px}
+.price .text-link{color:#193e57;font-size:.81rem}
+.price-promise{background:#152c3e;color:white;border:1px solid #05415c;padding:15px 16px;align-items:center;border-radius:14px}
+.price-promise .icon{color:#ffb33f;width:26px;height:26px}
+.price-note{color:#38576a}
+.gallery{background:#f5fafc;padding:47px 0}.gallery .section-head h2::before,.pricing .section-head h2::before{content:"";display:inline-block;width:7px;height:.85em;background:#ef8c20;transform:skew(-14deg);margin-right:12px;border-radius:2px;vertical-align:-.015em}
+.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile-button{border:1px solid #c0d8e6;border-radius:14px}
+.tile-button img{aspect-ratio:1.55}
+.symptoms{background:#e8f3fa}
+.pick{border-color:#cadce9;box-shadow:0 3px 8px #173a580b}
+.dispatch{background:#102739}.form{background:#173449}
+.area{background:#e6f2fa}
+.closing{background:#071725}
+.sticky .sticky-call{background:linear-gradient(115deg,#ffbd43,#ff880b);color:#0a1720;border-color:#ffb239;font-weight:820}
+@media(min-width:751px) and (max-width:980px){
+ .hero-shot{right:-22px;left:34%}.hero-copy{width:58%}
+ .hero .actions{grid-template-columns:1.6fr 1fr}.hero-call{font-size:.95rem;padding:10px}
+ .price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:750px){
+ .top-in{height:58px}.brand strong{font-size:.92rem}.mark{width:31px;height:31px}.mark .icon{width:28px;height:28px}
+ .hero{padding:18px 0 16px}.hero-grid{display:grid;min-height:0;gap:14px}
+ .hero-copy{padding:0;width:100%;max-width:none}.hero .tag{font-size:.73rem;padding:6px 9px}
+ .hero-kicker{font-size:clamp(2.13rem,9.3vw,3.4rem);line-height:1.04;margin:12px 0 5px}
+ .hero h1{font-size:clamp(1.02rem,4.75vw,1.6rem);margin-bottom:8px;line-height:1.21;letter-spacing:-.025em}
+ .hero .lede{font-size:.83rem;line-height:1.38;max-width:100%}
+ .hero .numbers{margin:12px 0 12px}.hero-price strong{font-size:2.4rem;padding:8px 20px 10px 14px}.hero-price small{font-size:.71rem;margin-top:5px}
+ .hero .numbers>div+div{margin-top:10px}.hero-benefits{gap:7px}
+ .hero-benefit strong{font-size:.79rem;line-height:1.22}.hero-benefit .icon{width:25px;height:25px}.hero-benefit+.hero-benefit{padding-left:8px}.hero-benefit small{font-size:.59rem}
+ .hero .actions{max-width:none;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:6px}
+ .hero-call{min-height:50px;font-size:.91rem;padding:8px;gap:5px}.hero-call .icon{width:19px;height:19px}.hero-call .call-arrow{display:none}.hero-call small{font-size:.69rem}
+ .hero .b-wa{font-size:.86rem;padding-inline:5px}.hero-messengers{max-width:none;gap:6px;margin-top:6px}.hero-messengers .btn{min-height:41px}
+ .hero .text-link{min-height:38px;font-size:.77rem}
+ .hero-shot{position:relative;inset:auto;border-radius:14px;height:auto;min-width:0;max-height:none;z-index:auto}
+ .hero-shot img{height:auto;aspect-ratio:1.85;object-fit:cover;object-position:50% 56%;max-height:232px}
+ .hero-shot::after{background:linear-gradient(0deg,#07172585,transparent 35%)}
+ .hero-shot figcaption{display:block;inset:auto 8px 8px auto;padding:6px 9px;max-width:190px}
+ .hero-shot figcaption b{font-size:.76rem}.hero-shot figcaption small{font-size:.63rem}
+ .pricing,.gallery{padding:30px 0}
+ .price-grid{grid-template-columns:1fr;gap:9px}
+ .price,.price.primary{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;padding:13px 15px;border-radius:15px;align-items:center}
+ .service-icon{grid-row:1/4;grid-column:1;width:48px;height:48px;margin:0}
+ .price .eyebrow,.price h3,.price .amount,.price .desc,.price .text-link{grid-column:2}
+ .price h3{margin:3px 0 4px;font-size:1.1rem}.price .amount{font-size:1.84rem;line-height:1.05}
+ .price .desc{font-size:.81rem;line-height:1.4;margin:5px 0 1px}.price .text-link{margin:0;min-height:44px}
+ .price-promise{padding:11px 12px;font-size:.8rem;align-items:flex-start}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gallery-grid .tile-button:first-child{grid-column:auto}
+ .gallery-grid .tile-button:last-child{grid-column:1/-1}
+ .gallery-extra .gallery-grid .tile-button:last-child{grid-column:auto}
+ .gallery-grid .tile-button:last-child img{aspect-ratio:1.85}.gallery-extra .gallery-grid .tile-button:last-child img{aspect-ratio:1.55}
+ .sticky{background:#071725f7}
+ .sticky .sticky-call{min-height:54px;font-size:1.05rem}
+}
+@media(max-width:360px){.hero .tag{font-size:.67rem}.hero-benefit{gap:5px}.hero-benefit .icon{width:21px;height:21px}.hero-benefit strong{font-size:.72rem}.hero-call{font-size:.81rem}.brand small{display:none}.top .phone{font-size:.72rem}}
+
 </style>
 </head>
 <body>
 <svg class="icons" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-car-heat" viewBox="0 0 24 24"><path d="M4 13l2-5h12l2 5M3 13h18v6H3zM6 19v2m12-2v2M6 16h2m8 0h2M9 5c1-1 1-2 0-3m3 3c1-1 1-2 0-3m3 3c1-1 1-2 0-3"/></symbol>
+<symbol id="i-engine" viewBox="0 0 24 24"><path d="M7 6h7v3h4l3 3v6h-4l-3 3H7l-4-4v-6h4zm2-6v4m-3 0h6M1 12v5m20-6h2v7h-2"/></symbol>
+<symbol id="i-exhaust" viewBox="0 0 24 24"><path d="M3 16h4l2-5h7l3 3h3v4h-5l-3 2H7l-2-2H3zm9-8c1-1 1-3 0-4m4 4c1-1 1-3 0-4m4 4c1-1 1-3 0-4"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="m14 2 4 4-6 6 2 2-4 4-4-4 4-4-2-2zm-6 9 5 5m-8 0-3 3 2 2 3-3m8-16 3 3M5 22l2-2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="i-heat" viewBox="0 0 24 24"><path d="M5 19c0-2 2-2.6 2-4.8 0-1.6-1-2.7-1-4.1M11 19c0-3 3-3.8 3-6.7 0-2.3-2-3.1-2-6.3M17 19c0-2 2-2.6 2-4.8 0-1.6-1-2.7-1-4.1"/></symbol>
 <symbol id="i-call" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 17a3 3 0 0 1-3 3H4l1.5-4A7.5 7.5 0 0 1 4 11V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4zM8 10h8m-8 4h5"/></symbol>
@@ -262,7 +375,7 @@ textarea{resize:vertical;min-height:125px}
 <a class="skip" href="#main">К содержанию</a>
 <header class="top dark">
  <div class="top-in wrap">
-  <a class="brand" href="/" aria-label="СЕЗОНЩИК, на главную"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-heat"/></svg></span><span><strong>СЕЗОНЩИК</strong><small>Выездная автопомощь</small></span></a>
+  <a class="brand" href="/" aria-label="СЕЗОНЩИК, на главную"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-car-heat"/></svg></span><span><strong>СЕЗОНЩИК</strong><small>Выездная автопомощь</small></span></a>
   <nav class="top-nav" aria-label="Разделы страницы"><a href="#prices">Цены</a><a href="#area">Зона выезда</a><a href="#photos">Фото работ</a><a href="#faq">Вопросы</a></nav>
   <a class="phone" data-goal="otogrev_call" href="tel:+79990821045"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>+7 (999) 082-10-45</a>
  </div>
@@ -270,17 +383,17 @@ textarea{resize:vertical;min-height:125px}
 <main id="main">
  <section class="hero dark" aria-labelledby="page-title">
   <div class="wrap hero-grid">
-   <div>
+   <div class="hero-copy">
     <p class="tag"><span class="dot"></span>Хабаровск и пригород · 24/7</p>
+    <p class="hero-kicker">Замёрзла машина?</p>
     <h1 id="page-title">Отогрев авто <span>в Хабаровске</span></h1>
     <p class="lede">Замёрзла машина и не заводится? Приедем во двор или на парковку в любой район Хабаровска и пригород. Подскажем, нужен отогрев двигателя или запуск бустером.</p>
     <div class="numbers" aria-label="Цена и время приезда">
-     <div><strong>от 2 500 ₽</strong><small>Отогрев легкового авто.<br>Выезд по городу включён.</small></div>
-     <div><strong>30–40 мин</strong><small>Ориентир прибытия по городу.<br>Уточним по адресу и загрузке.</small></div>
+     <div class="hero-price"><strong><span>от</span> 2 500 ₽</strong><small>Отогрев легкового авто · Выезд по городу включён</small></div>
+     <div class="hero-benefits"><div class="hero-benefit"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><strong>Оплата отогрева<br>только за результат</strong></div><div class="hero-benefit"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><strong>30–40 минут*</strong><small>*Ориентир прибытия по городу.<br>Уточним по адресу и загрузке.</small></div></div></div>
     </div>
-    <p class="result-pay"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><strong>Оплата отогрева только за результат</strong></p>
     <div class="actions">
-     <a class="btn b-heat" data-goal="otogrev_call" href="tel:+79990821045"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Позвонить</a>
+     <a class="btn b-heat hero-call" data-goal="otogrev_call" href="tel:+79990821045"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span>Вызвать мастера<small>+7 (999) 082-10-45</small></span><svg class="icon call-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
      <a class="btn b-wa" data-compose-wa data-goal="otogrev_whatsapp" href="https://wa.me/79990821045?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%D1%81%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B2%20%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B5.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D1%81%D0%BC%D0%BE%D0%B6%D0%B5%D1%82%D0%B5%20%D0%BF%D1%80%D0%B8%D0%B5%D1%85%D0%B0%D1%82%D1%8C." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
     </div>
     <nav class="hero-messengers" aria-label="Другие мессенджеры">
@@ -293,6 +406,36 @@ textarea{resize:vertical;min-height:125px}
     <img alt="Легковая машина под чехлом на выезде мастера по отогреву в Хабаровске" src="assets/otogrev/otogrev-main.webp" width="1700" height="1275" fetchpriority="high">
     <figcaption><div><b>Отогрев на месте</b><small>Вашу машину не нужно везти к нам</small></div><span class="corner">Реальный<br>выезд</span></figcaption>
    </figure>
+  </div>
+ </section>
+
+ <section id="prices" class="section pricing" aria-labelledby="price-title">
+  <div class="wrap">
+   <div class="section-head"><div><p class="eyebrow"><span class="dot"></span>Цены и выезд</p><h2 id="price-title">Сколько стоит помощь</h2></div><p>Выезд по Хабаровску включён. Если нужны дополнительные работы, их стоимость согласуем до начала. За городом цену выезда уточним по адресу.</p></div>
+   <div class="price-grid">
+    <article class="price primary" id="engine-warmup"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-engine"/></svg></span><p class="eyebrow">Отогрев авто</p><h3>Отогрев двигателя</h3><div class="amount"><small>от</small> 2 500 ₽</div><p class="desc">Когда легковой автомобиль не заводится после стоянки на морозе.</p><a class="text-link" data-pick="engine" href="#dispatch">Нужен отогрев <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+    <article class="price primary" id="exhaust-warmup"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-exhaust"/></svg></span><p class="eyebrow">Отогрев авто</p><h3>Отогрев выхлопной трубы</h3><div class="amount"><small>от</small> 2 500 ₽</div><p class="desc">Если подозреваете, что замёрз выхлоп, опишите симптомы мастеру.</p><a class="text-link" data-pick="exhaust" href="#dispatch">Уточнить по выхлопу <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+    <article class="price"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-battery"/></svg></span><p class="eyebrow">При необходимости</p><h3>Запуск бустером</h3><div class="amount">1 500 ₽</div><p class="desc">То же, что прикуривание. Поможет, если причина в разряженном аккумуляторе.</p><a class="text-link" data-pick="jump" href="#dispatch">Уточнить <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+    <article class="price"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg></span><p class="eyebrow">При необходимости</p><h3>Просушка свечей</h3><div class="amount"><small>от</small> 1 000 ₽</div><p class="desc">Выкручиваем и просушиваем залитые свечи. Итог зависит от машины и объёма работы.</p><a class="text-link" data-pick="spark" href="#dispatch">Уточнить <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+   </div>
+   <p class="price-promise"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Оплата отогрева только за результат.</strong> Если двигатель не завёлся, за отогрев не платите.</span></p>
+   <p class="price-note">Принимаем наличные и переводы. Не уверены, какая услуга нужна? Опишите симптомы, не нужно выбирать наугад.</p>
+  </div>
+ </section>
+ <section id="photos" class="section gallery" aria-labelledby="photos-title">
+  <div class="wrap">
+   <div class="section-head"><div><p class="eyebrow"><span class="dot"></span>Реальные фото</p><h2 id="photos-title">Реальные выезды</h2></div><p>Работаем на месте, в том числе вечером и ночью. Посмотрите реальные фотографии выездов в Хабаровске.</p></div>
+   <div class="gallery-grid">
+    <a class="tile-button" href="assets/otogrev/otogrev-team.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-team.webp" data-caption="Мастер на выезде в зимнем дворе"><img alt="Работа мастера у автомобиля на выезде" src="assets/otogrev/otogrev-team.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>Работа мастера</span></a>
+    <a class="tile-button" href="assets/otogrev/otogrev-suv.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-suv.webp" data-caption="Отогрев машины на месте"><img alt="Отогрев машины на месте" src="assets/otogrev/otogrev-suv.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>Отогрев на месте</span></a>
+    <a class="tile-button" href="assets/otogrev/otogrev-night.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-night.webp" data-caption="Вечерний выезд"><img alt="Вечерний выезд к автомобилю" src="assets/otogrev/otogrev-night.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>Вечерний выезд</span></a>
+   </div>
+   <details class="gallery-extra"><summary>Ещё четыре фото с выездов</summary><div class="gallery-grid">
+    <a class="tile-button" href="assets/otogrev/otogrev-dark.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-dark.webp" data-caption="Зимняя стоянка"><img alt="Отогрев на зимней стоянке" src="assets/otogrev/otogrev-dark.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>Зимняя стоянка</span></a>
+    <a class="tile-button" href="assets/otogrev/otogrev-hatch.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-hatch.webp" data-caption="Выезд во двор"><img alt="Отогрев автомобиля во дворе" src="assets/otogrev/otogrev-hatch.webp" width="1206" height="1711" loading="lazy" decoding="async"><span>Во дворе</span></a>
+    <a class="tile-button" href="assets/otogrev/otogrev-silver.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-silver.webp" data-caption="Прогрев машины на морозе"><img alt="Прогрев седана на морозе" src="assets/otogrev/otogrev-silver.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>На морозе</span></a>
+    <a class="tile-button" href="assets/otogrev/otogrev-parking.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-parking.webp" data-caption="Работа на парковке"><img alt="Отогрев автомобиля на открытой парковке" src="assets/otogrev/otogrev-parking.webp" width="1280" height="960" loading="lazy" decoding="async"><span>На парковке</span></a>
+   </div></details>
   </div>
  </section>
  <section class="section symptoms" aria-labelledby="sym-title">
@@ -308,19 +451,7 @@ textarea{resize:vertical;min-height:125px}
    </div>
   </div>
  </section>
- <section id="prices" class="section pricing" aria-labelledby="price-title">
-  <div class="wrap">
-   <div class="section-head"><div><p class="eyebrow"><span class="dot"></span>Цены и выезд</p><h2 id="price-title">Сколько стоит помощь</h2></div><p>Выезд по Хабаровску включён. Если нужны дополнительные работы, их стоимость согласуем до начала. За городом цену выезда уточним по адресу.</p></div>
-   <div class="price-grid">
-    <article class="price primary" id="engine-warmup"><p class="eyebrow">Отогрев авто</p><h3>Отогрев двигателя</h3><div class="amount"><small>от</small> 2 500 ₽</div><p class="desc">Когда легковой автомобиль не заводится после стоянки на морозе.</p><a class="text-link" data-pick="engine" href="#dispatch">Нужен отогрев <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-    <article class="price primary" id="exhaust-warmup"><p class="eyebrow">Отогрев авто</p><h3>Отогрев выхлопной трубы</h3><div class="amount"><small>от</small> 2 500 ₽</div><p class="desc">Если подозреваете, что замёрз выхлоп, опишите симптомы мастеру.</p><a class="text-link" data-pick="exhaust" href="#dispatch">Уточнить по выхлопу <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-    <article class="price"><p class="eyebrow">При необходимости</p><h3>Запуск бустером</h3><div class="amount">1 500 ₽</div><p class="desc">То же, что прикуривание. Поможет, если причина в разряженном аккумуляторе.</p><a class="text-link" data-pick="jump" href="#dispatch">Уточнить <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-    <article class="price"><p class="eyebrow">При необходимости</p><h3>Просушка свечей</h3><div class="amount"><small>от</small> 1 000 ₽</div><p class="desc">Выкручиваем и просушиваем залитые свечи. Итог зависит от машины и объёма работы.</p><a class="text-link" data-pick="spark" href="#dispatch">Уточнить <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-   </div>
-   <p class="price-promise"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Оплата отогрева только за результат.</strong> Если двигатель не завёлся, за отогрев не платите.</span></p>
-   <p class="price-note">Принимаем наличные и переводы. Не уверены, какая услуга нужна? Опишите симптомы, не нужно выбирать наугад.</p>
-  </div>
- </section>
+
  <section id="dispatch" class="section dispatch dark" aria-labelledby="dispatch-title">
   <div class="wrap dispatch-grid">
    <div>
@@ -390,22 +521,7 @@ textarea{resize:vertical;min-height:125px}
    <ol class="steps"><li><h3>Вы говорите, где стоите</h3><p>Назовите адрес или отправьте точку. Если двор закрыт, предупредите о шлагбауме.</p></li><li><h3>Мастер уточняет детали</h3><p>Обсудит симптомы, время приезда и стоимость работ. Скажет, что делать, если дело не в морозе.</p></li><li><h3>Приедем и поможем на месте</h3><p>По Хабаровску ориентир 30–40 минут до прибытия. Длительность самой работы зависит от ситуации.</p></li></ol>
   </div>
  </section>
- <section id="photos" class="section gallery" aria-labelledby="photos-title">
-  <div class="wrap">
-   <div class="section-head"><div><p class="eyebrow"><span class="dot"></span>Реальные фото</p><h2 id="photos-title">Наши выезды и реальные фото работ</h2></div><p>Работаем на месте, в том числе вечером и ночью. Посмотрите реальные фотографии выездов в Хабаровске.</p></div>
-   <div class="gallery-grid">
-    <a class="tile-button" href="assets/otogrev/otogrev-team.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-team.webp" data-caption="Мастер на выезде в зимнем дворе"><img alt="Работа мастера у автомобиля на выезде" src="assets/otogrev/otogrev-team.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>Работа мастера</span></a>
-    <a class="tile-button" href="assets/otogrev/otogrev-suv.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-suv.webp" data-caption="Отогрев машины на месте"><img alt="Отогрев машины на месте" src="assets/otogrev/otogrev-suv.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>Отогрев на месте</span></a>
-    <a class="tile-button" href="assets/otogrev/otogrev-night.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-night.webp" data-caption="Вечерний выезд"><img alt="Вечерний выезд к автомобилю" src="assets/otogrev/otogrev-night.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>Вечерний выезд</span></a>
-   </div>
-   <details class="gallery-extra"><summary>Ещё четыре фото с выездов</summary><div class="gallery-grid">
-    <a class="tile-button" href="assets/otogrev/otogrev-dark.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-dark.webp" data-caption="Зимняя стоянка"><img alt="Отогрев на зимней стоянке" src="assets/otogrev/otogrev-dark.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>Зимняя стоянка</span></a>
-    <a class="tile-button" href="assets/otogrev/otogrev-hatch.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-hatch.webp" data-caption="Выезд во двор"><img alt="Отогрев автомобиля во дворе" src="assets/otogrev/otogrev-hatch.webp" width="1206" height="1711" loading="lazy" decoding="async"><span>Во дворе</span></a>
-    <a class="tile-button" href="assets/otogrev/otogrev-silver.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-silver.webp" data-caption="Прогрев машины на морозе"><img alt="Прогрев седана на морозе" src="assets/otogrev/otogrev-silver.webp" width="1360" height="1020" loading="lazy" decoding="async"><span>На морозе</span></a>
-    <a class="tile-button" href="assets/otogrev/otogrev-parking.webp" target="_blank" rel="noopener noreferrer" data-photo="assets/otogrev/otogrev-parking.webp" data-caption="Работа на парковке"><img alt="Отогрев автомобиля на открытой парковке" src="assets/otogrev/otogrev-parking.webp" width="1280" height="960" loading="lazy" decoding="async"><span>На парковке</span></a>
-   </div></details>
-  </div>
- </section>
+
  <section id="faq" class="section" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
    <div><p class="eyebrow"><span class="dot"></span>Перед выездом</p><h2 id="faq-title">Частые вопросы</h2></div>
