@@ -350,6 +350,43 @@ textarea{resize:vertical;min-height:125px}
 }
 @media(max-width:360px){.hero .tag{font-size:.67rem}.hero-benefit{gap:5px}.hero-benefit .icon{width:21px;height:21px}.hero-benefit strong{font-size:.72rem}.hero-call{font-size:.81rem}.brand small{display:none}.top .phone{font-size:.72rem}}
 
+
+/* Final visual alignment pass across phone, tablet and desktop. */
+.hero .hero-benefits{align-items:stretch}
+.hero-benefit{min-height:40px}
+.hero .hero-eta-note{display:block;color:#c9dfef;font-size:.73rem;line-height:1.4;margin-top:8px;max-width:485px}
+.price h3{line-height:1.22}
+.price .amount{font-variant-numeric:tabular-nums}
+.closing .btn{flex:none;white-space:nowrap}
+.process{padding-bottom:32px}
+#faq{padding-top:32px}
+@media(min-width:981px){.price h3{min-height:2.44em}.price .desc{min-height:3.85em}}
+@media(min-width:751px) and (max-width:980px){
+ .hero-copy{width:59%}
+ .closing-in{align-items:flex-start}
+ .closing .btn{padding-inline:13px;font-size:.86rem}
+ .section-head{gap:18px}
+}
+@media(max-width:750px){
+ .hero .hero-eta-note{font-size:.72rem;margin-top:6px;max-width:none}
+ .hero .numbers>div+div{margin-top:11px}
+ .hero-benefit{min-height:38px;align-items:center}
+ .hero-benefit strong{font-size:.82rem}
+ .hero-benefit .icon{flex-shrink:0}
+ .price .desc{min-height:4.2em}
+ .price .text-link{align-self:end}
+ .process{padding-bottom:21px}
+ #faq{padding-top:21px}
+ .footer-in{justify-content:center;flex-wrap:wrap;gap:7px 16px}
+ .footer a{text-align:center}
+}
+@media(max-width:375px){
+ .hero-benefit strong{font-size:.76rem}
+ .hero .hero-eta-note{font-size:.69rem}
+ .price .desc{min-height:5.6em}
+ .footer-in{flex-direction:column;align-items:center}
+}
+
 </style>
 </head>
 <body>
@@ -390,7 +427,7 @@ textarea{resize:vertical;min-height:125px}
     <p class="lede">Замёрзла машина и не заводится? Приедем во двор или на парковку в любой район Хабаровска и пригород. Подскажем, нужен отогрев двигателя или запуск бустером.</p>
     <div class="numbers" aria-label="Цена и время приезда">
      <div class="hero-price"><strong><span>от</span> 2 500 ₽</strong><small>Отогрев легкового авто · Выезд по городу включён</small></div>
-     <div class="hero-benefits"><div class="hero-benefit"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><strong>Оплата отогрева<br>только за результат</strong></div><div class="hero-benefit"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><strong>30–40 минут*</strong><small>*Ориентир прибытия по городу.<br>Уточним по адресу и загрузке.</small></div></div></div>
+     <div class="hero-benefits"><div class="hero-benefit"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><strong>Оплата отогрева<br>только за результат</strong></div><div class="hero-benefit"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><strong>30–40 минут*</strong></div></div></div><small class="hero-eta-note">*Ориентир прибытия по городу. Уточним по адресу и загрузке.</small>
     </div>
     <div class="actions">
      <a class="btn b-heat hero-call" data-goal="otogrev_call" href="tel:+79990821045"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span>Вызвать мастера<small>+7 (999) 082-10-45</small></span><svg class="icon call-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
