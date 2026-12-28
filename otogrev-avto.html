@@ -395,6 +395,7 @@ textarea{resize:vertical;min-height:125px}
 .hero .hero-call>.call-arrow{grid-column:3;justify-self:end}
 @media(max-width:750px){.hero .hero-call{grid-template-columns:19px minmax(0,1fr) 19px;gap:3px;padding-inline:7px}.hero .hero-call>span{line-height:1.2}}
 
+.guide-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.guide-links a{border:1px solid #cbdde8;border-radius:12px;padding:12px 14px;background:#fff;justify-content:space-between}.guide-links a .icon{flex-shrink:0}@media(max-width:750px){.guide-links{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -582,6 +583,7 @@ textarea{resize:vertical;min-height:125px}
    </div>
   </div>
  </section>
+ <section class="section" aria-labelledby="guides-title" id="guides"><div class="wrap"><div class="section-head"><div><p class="eyebrow"><span class="dot"></span>Полезная информация</p><h2 id="guides-title">Подробнее об отогреве и запуске</h2></div></div><nav aria-label="Подробнее об услугах" class="guide-links"><a class="text-link" href="/otogrev-dvigatelya.html">Отогрев двигателя в Хабаровске <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="text-link" href="/otogrev-vyhlopa.html">Отогрев выхлопной системы в Хабаровске <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="text-link" href="/zapusk-avto-v-moroz.html">Не заводится машина в мороз в Хабаровске? <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></nav></div></section>
  <section class="closing dark" aria-label="Вызвать мастера">
   <div class="wrap closing-in">
    <div><h2>Нужен отогрев сейчас?</h2><p>Хабаровск и пригород, круглосуточно. Позвоните, чтобы уточнить ближайшее время выезда.</p></div>
@@ -714,6 +716,7 @@ textarea{resize:vertical;min-height:125px}
      window.location.assign(target.url);
    });
  });
+ try{var selectedService=new URLSearchParams(location.search).get('service');if(selectedService&&Object.prototype.hasOwnProperty.call(labels,selectedService)){sym.value=selectedService;edited=true;}}catch(_){}
  copy.hidden=false;
  copy.addEventListener('click',async function(){
    var content=refresh();
