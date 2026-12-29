@@ -282,7 +282,6 @@
     if (optionalAddressNote) optionalAddressNote.textContent = 'Можно уточнить по телефону';
     if (address) address.placeholder = 'Улица, дом, квартира';
     for (const option of fulfillment.options) {
-      if (option.value === 'pickup') option.textContent = 'Забронировать / самовывоз';
       if (option.value === 'delivery') option.textContent = 'Бесплатная доставка по Хабаровску';
     }
     syncBookingPayment();
@@ -339,7 +338,7 @@
       model: booking.name,
       height: Number(booking.height),
       price: booking.price,
-      method: fulfillment?.value || 'pickup',
+      method: fulfillment?.value || 'delivery',
       date: data.get('date') || '',
       name: data.get('name') || '',
       city: data.get('delivery_city') || '',
@@ -369,7 +368,7 @@
       if (!response.ok) throw new Error('Order submission failed');
       const result = await response.json();
       if (result.notified !== true || !/^[0-9A-F]{8}$/.test(result.order_number || '')) throw new Error('Invalid order number');
-      if (!pendingOrder.accepted) {goal('v9_booking_request'); goal(order.method === 'pickup' ? 'site_booking_sent' : 'site_delivery_sent');}
+      if (!pendingOrder.accepted) {goal('v9_booking_request'); goal('site_delivery_sent');}
       pendingOrder.accepted = true;
       setBookingStatus(orderPreview ? 'Тестовая заявка № ' + result.order_number + ' отправлена в MAX. Реальный заказ не создан.' : 'Заявка № ' + result.order_number + ' отправлена! Свяжемся с вами для подтверждения.');
       bookingSubmit.textContent = 'Заявка отправлена ✓';
@@ -383,7 +382,6 @@
     }
   }
   const bookingMethods = {
-    pickup: 'самовывоз',
     regional: 'отправка транспортной компанией из Хабаровска',
     delivery: 'доставка до двери в Хабаровске',
     express: 'экспресс-доставка до двери в Хабаровске'
@@ -407,7 +405,7 @@
       if (bookingDetails && websiteOrder && splitSelected) bookingDetails.open = true;
       bookingNotice.hidden = !websiteOrder;
       if (captchaBox) captchaBox.hidden = !websiteOrder;
-      bookingSubmit.textContent = pendingOrder?.accepted ? 'Заявка отправлена ✓' : websiteOrder ? (fulfillment?.value === 'pickup' ? 'Отправить запрос на самовывоз' : 'Отправить запрос на доставку') : 'Продолжить в мессенджере ↗';
+      bookingSubmit.textContent = pendingOrder?.accepted ? 'Заявка отправлена ✓' : websiteOrder ? 'Отправить запрос на доставку' : 'Продолжить в мессенджере ↗';
       if (!sendingOrder && !pendingOrder?.accepted) setBookingStatus('');
     }
     syncBookingFulfillment();
@@ -465,6 +463,7 @@
     if (event.target.name === 'payment') syncBookingPayment();
   });
   async function openBooking(card, method, paymentType) {
+    if (!Object.hasOwn(bookingMethods, method)) method = 'delivery';
     if (ordersSetup && !ordersEndpoint) await ordersSetup;
     if (sendingOrder || bookDialog.open) return;
     booking = cardData(card);
@@ -507,7 +506,7 @@
 
   cards.forEach(card => $$('.v9-booking-btn, [data-book-fulfillment], [data-book-payment]', card).forEach(button => {
     button.addEventListener('click', () => {
-      void openBooking(card, button.dataset.bookFulfillment || (new URLSearchParams(location.search).get('fulfillment') === 'delivery' ? 'delivery' : 'pickup'), button.dataset.bookPayment || 'full');
+      void openBooking(card, button.dataset.bookFulfillment || 'delivery', button.dataset.bookPayment || 'full');
     });
   }));
   // Deep links from the home page and product pages use the same form.
@@ -525,7 +524,7 @@
         picker.dispatchEvent(new Event('change', {bubbles:true}));
       }
       const method = deepLink.get('fulfillment');
-      void openBooking(linkedCard, Object.hasOwn(bookingMethods,method) ? method : 'pickup', deepLink.get('payment') === 'split' ? 'split' : 'full');
+      void openBooking(linkedCard, Object.hasOwn(bookingMethods,method) ? method : 'delivery', deepLink.get('payment') === 'split' ? 'split' : 'full');
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',openFromLink,{once:true});
     else setTimeout(openFromLink,0);
@@ -543,7 +542,7 @@
       if (!sendingOrder) void submitWebsiteOrder(d);
       return;
     }
-    const method = bookingMethods[fulfillment?.value] || bookingMethods.pickup;
+    const method = bookingMethods[fulfillment?.value] || bookingMethods.delivery;
     const deliveryAddress = d.get('address')?.trim();
     const lines = [
       'Здравствуйте! Хочу купить ёлку. Подскажите, пожалуйста, есть ли она в наличии?',
@@ -572,7 +571,7 @@
     }
     const msg = lines.join('\n');
     closeDialog(bookDialog);
-    goal('v9_booking_contact_ready', { sku: booking.code, method: fulfillment?.value || 'pickup' });
+    goal('v9_booking_contact_ready', { sku: booking.code, method: fulfillment?.value || 'delivery' });
     showContact(msg);
   });
   // Direct order button: opening correct copyable context for all messengers
@@ -581,7 +580,7 @@
     btn.addEventListener('click',async e=>{
       e.preventDefault();
       if (ordersSetup && !ordersEndpoint) await ordersSetup;
-      if (usesWebsiteOrders()) { void openBooking(card, 'pickup', 'full'); return; }
+      if (usesWebsiteOrders()) { void openBooking(card, 'delivery', 'full'); return; }
       const x=cardData(card);
       const price = x.price > 0 ? ', ' + (x.vk ? 'цена в ВК (нужно подтвердить) ' : 'цена ') + fmt(x.price) : '';
       const request = x.price > 0 ? 'наличие' : 'цену и наличие';
