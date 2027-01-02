@@ -846,7 +846,9 @@ textarea{resize:vertical;min-height:125px}
     try{
       var r=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal});var answer=await r.json();
       if(r.ok&&answer.notified===true&&/^[0-9A-F]{8}$/.test(answer.order_number||'')){
-        finished=true;form.reset();reset();submit.textContent='Заявка отправлена ✓';message('Заявка № '+answer.order_number+' доставлена мастеру. Он свяжется с вами для подтверждения времени и цены.');
+        finished=true;
+        try{if(typeof window.ym==='function')window.ym(110645856,'reachGoal','otogrev_booking_delivered');}catch(_){}
+        form.reset();reset();submit.textContent='Заявка отправлена ✓';message('Заявка № '+answer.order_number+' доставлена мастеру. Он свяжется с вами для подтверждения времени и цены.');
       }else if(r.status===400||r.status===403||r.status===503){message('Заявка не принята. Проверьте поля и пройдите проверку снова либо позвоните мастеру.');reset();}
       else {finished=true;message('Не удалось подтвердить доставку заявки. Не отправляйте её повторно: позвоните мастеру для проверки.');reset();}
     }catch(error){finished=true;message('Не удалось подтвердить доставку заявки. Позвоните мастеру для проверки, чтобы не создавать дубль.');reset();}
